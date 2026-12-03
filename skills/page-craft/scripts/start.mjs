@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /*
-  taste-skill start.mjs - deals colours and type, then prints the Google Fonts link, the six stylesheet links
+  page-craft start.mjs - deals colours and type, then prints the Google Fonts link, the six stylesheet links
   and the :root block. library/type.json is the one source of every face, weight, tracking and size.
 
-  node scripts/start.mjs deal --page <kind> --trade <trade> [--history .taste-skill/history.json] [--dark|--light] [--axis]
+  node scripts/start.mjs deal --page <kind> --trade <trade> [--history .page-craft/history.json] [--dark|--light] [--axis]
                                [--types-only] [--no-recent]
       three palettes and three type pairings for that kind of page, at random, away from the recent ones,
-      weighted by how well each face suits the kind (the Figma and x.ai faces first on tech and software).
+      weighted by how well each face suits the kind (the a professional design site and a modern product site faces first on tech and software).
       --page is required (--trade alone names it: a cafe is a place, a law firm a service). --trade deals
       the palettes made for the trade first (library/palettes.json "trades"), so two cafes do not share a
       ground and an accent; a place takes only palettes whose ground fits a place (light, low saturation).
@@ -198,7 +198,7 @@ page = ALIAS[page] || page;
 if (!page && trade) page = TRADE_PAGE[trade];   // --trade alone names the kind
 if (page && !PAGES.includes(page)) { console.error(`start: --page must be one of ${PAGES.join(', ')} (got "${pageArg}")`); process.exit(2); }
 if (cmd === 'deal' && !page) {
-  console.error(`start: deal needs --page <${PAGES.join('|')}> (or --trade <trade>): the kind decides which faces are dealt, the display weight and the mono.\n  Tech (software, apps, AI, fintech) = software; technical product (hardware) = tech; add --axis for a word or editorial hero.\n  node scripts/start.mjs deal --page <kind> --trade <trade> [--axis] --history .taste-skill/history.json`);
+  console.error(`start: deal needs --page <${PAGES.join('|')}> (or --trade <trade>): the kind decides which faces are dealt, the display weight and the mono.\n  Tech (software, apps, AI, fintech) = software; technical product (hardware) = tech; add --axis for a word or editorial hero.\n  node scripts/start.mjs deal --page <kind> --trade <trade> [--axis] --history .page-craft/history.json`);
   process.exit(2);
 }
 let placePage = page === 'place';
@@ -214,11 +214,11 @@ if (cmd === 'deal') {
     const read = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch { return null; } };
     // an open build here, or one or two folders up (gate.mjs --start run in the session's folder, the site in site/ or
     // site/web/ of it): the nearest one is kept, so the folder never holds a second build that its PASS would not close
-    const open = d => { const b = read(path.join(d, '.taste-skill', 'build.json')), g = read(path.join(d, '.taste-skill', 'gate.json'));
+    const open = d => { const b = read(path.join(d, '.page-craft', 'build.json')), g = read(path.join(d, '.page-craft', 'gate.json'));
       return (b && typeof b === 'object' && typeof b.start === 'string') || (g && typeof g.start === 'string' && /^(active|fail|error)$/.test(g.status || '')); };
     const here = path.resolve('.'), up = [here, path.dirname(here), path.dirname(path.dirname(here))].filter((d, i, a) => a.indexOf(d) === i);
     const home = up.find(open) || here;
-    const dot = path.join(home, '.taste-skill'), marker = path.join(dot, 'build.json');
+    const dot = path.join(home, '.page-craft'), marker = path.join(dot, 'build.json');
     const m = read(marker);
     if (home !== here) console.error(`start: the finish gate is already armed in ${home}; this deal joins that build`);
     if (m && typeof m === 'object' && typeof m.start === 'string') {
@@ -385,7 +385,7 @@ function describe(t, withLink) {
   return s;
 }
 
-const histFile = opt('history', '.taste-skill/history.json');
+const histFile = opt('history', '.page-craft/history.json');
 
 if (cmd === 'deal') {
   const h = readHistory(histFile);

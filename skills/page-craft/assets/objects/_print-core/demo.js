@@ -6,7 +6,7 @@
 */
 import { EFFECTS } from './print3d.js';
 
-// four papers from the effects gallery: light, dark, colour, white
+// four papers from the effects preview: light, dark, colour, white
 const PAPERS = {
   light:  { label: 'Sand',   bg: '#ddd6c6', surface: '#e8e2d5', ink: '#2a2a26', muted: '#59574e', accent: '#4f6238', accentInk: '#ffffff' },
   dark:   { label: 'Night',  bg: '#0a0d14', surface: '#131824', ink: '#e9edf3', muted: '#8891a1', accent: '#5ab9fc', accentInk: '#0a0d14' },

@@ -58,7 +58,7 @@ it full screen with switches for the picture and the paper.
 - `auto.js` mounts every `[data-print]`. The host is an empty `div`; in a `.panel`,
   `.panel__screen` or `.frame` it fills it and draws over the panel's ground.
 - **Where it sits** (`data-print-place`, or picked from the box it is in):
-  - `card` in a `.panel`: large, cut by the bottom-left edge, as on x.ai's and Figma's feature
+  - `card` in a `.panel`: large, cut by the bottom-left edge, as on professional product sites' feature
     cards; the bottom-right corner stays clear for the pause button. In a panel about as tall as wide
     (a card on a phone) it is cut less, so the thing still reads. The card's text sits above the
     panel, never over the object.

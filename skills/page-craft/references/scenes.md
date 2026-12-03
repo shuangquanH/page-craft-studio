@@ -18,7 +18,7 @@ object render for the two object scenes.
   only when the brief asks for 3D), never an effect in its place (`sections.md`, Gaming).
 - **Deal at random** among the scenes whose `fits` has the section, whose `types` has the page's
   type and whose `needs` the brief meets, weighted by `weight`, away from the last three in
-  `.taste-skill/scenes-history.json` (the command is in `effects-usage.md`). Name the scene and its
+  `.page-craft/scenes-history.json` (the command is in `effects-usage.md`). Name the scene and its
   section in the plan. A big scene is the page's one effect: no shader ground, no WebGL part beside
   it.
 - **The hero holds one screen at rest,** so a scene is dealt as the hero only when its `restH` is 1.

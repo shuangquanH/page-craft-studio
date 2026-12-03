@@ -8,9 +8,9 @@
 //     [--tech-subject] [--address-allow "Weserstraße 58|+354 555 0142"] [--rhythm-widths 1440,768,390] [--tiles-tol 24]
 //     [--out dir] [--root dir] [--port 5200] [--json] [--quick] [--stops] [--no-sweep] [--no-slow] [--no-reduced] [--no-hidden] [--no-gl-fallback]
 //     [--no-visuals] [--no-address] [--no-rhythm] [--no-rhythm-expand] [--no-motion-hooks] [--no-tiles]
-// --profile: the Chrome profile, a folder of its own in the OS temp folder or the project's .taste-skill folder, never
+// --profile: the Chrome profile, a folder of its own in the OS temp folder or the project's .page-craft folder, never
 // outside the project; a relative one that leads out of the current folder (../prof) is replaced, with a warning, by
-// .taste-skill/chrome-consistency.
+// .page-craft/chrome-consistency.
 // The copy flags take comma lists. Without --category the terms come from a <title> written as the starter has it,
 // "Name: what it is for whom" ("Larkmoor: electric kettles for small offices"); with neither, the headline check warns.
 // --page (or --type) is the page's kind (SKILL.md section 1); without it the kind is read from what the page declares: the
@@ -274,7 +274,7 @@
 // passes, and names them. --stops
 // saves every screen. A part caught mid-move on a sweep screen (measured again 0.9 s later) is not told. report.json,
 // rendered.html (the page as the browser built it at the first width, which gate.mjs lints for copy) and
-// the crops go to --out, else to .taste-skill/consistency beside the page file (.taste-skill/consistency-<name> for a page
+// the crops go to --out, else to .page-craft/consistency beside the page file (.page-craft/consistency-<name> for a page
 // not named index.html, so two pages in one folder keep their own), or to a temp folder for a URL: never into the current
 // directory.
 import { spawn, spawnSync } from 'node:child_process';
@@ -4507,16 +4507,16 @@ const WIDTHS = opt('widths', '1440,1024,820,768,390').split(',').map((v) => { co
 const PROBE = opt('probe', null); // debugging: an expression evaluated in the page after the first scroll pass
 // the Chrome profile: --profile, else $TASTE_SKILL_TMP/chrome/consistency, else a folder under the system temp dir
 // a profile stays in the OS temp folder or the project: a relative --profile that leads out of this folder (or the folder
-// itself) goes to .taste-skill/chrome-<name>
+// itself) goes to .page-craft/chrome-<name>
 const inProject = (p, name) => {
   const abs = resolve(p), rel = relative(process.cwd(), abs);
   const out = !isAbsolute(p) && (rel === '..' || rel.startsWith('..' + sep) || isAbsolute(rel));
   if (rel !== '' && !out) return abs;
-  const to = join(process.cwd(), '.taste-skill', 'chrome-' + name);
-  console.error(`${name}: --profile ${p} ${out ? 'leads outside the project folder' : 'is the project folder itself'}; using ${to} (a profile goes in the OS temp folder or the project's .taste-skill folder)`);
+  const to = join(process.cwd(), '.page-craft', 'chrome-' + name);
+  console.error(`${name}: --profile ${p} ${out ? 'leads outside the project folder' : 'is the project folder itself'}; using ${to} (a profile goes in the OS temp folder or the project's .page-craft folder)`);
   return to;
 };
-const PROFILE = inProject(opt('profile', process.env.TASTE_SKILL_TMP ? join(process.env.TASTE_SKILL_TMP, 'chrome', 'consistency') : join(tmpdir(), 'taste-skill-consistency-chrome')), 'consistency');
+const PROFILE = inProject(opt('profile', process.env.TASTE_SKILL_TMP ? join(process.env.TASTE_SKILL_TMP, 'chrome', 'consistency') : join(tmpdir(), 'page-craft-consistency-chrome')), 'consistency');
 const PORT = Number(opt('port', '5200'));
 const asJson = has('json');
 const quick = has('quick');
@@ -4539,7 +4539,7 @@ const KNOWN = has('known-brand');
 const PAGE_FLAG = opt('page', ''), TYPE_ONLY = opt('type', ''), TYPE_FLAG = PAGE_FLAG || TYPE_ONLY;
 const target = argv[0];
 if (!target) {
-  console.error('usage: node consistency.mjs <url or file> [--widths 1440,1024,820,768,390] [--profile dir in the OS temp folder or .taste-skill] [--category ..] [--audience ..] [--place ..] [--products ..] [--primary ..] [--known-brand] [--page tech|gaming|software|product|place|service] [--tech-subject] [--address-allow "a|b"] [--rhythm-widths 1440,768,390] [--tiles-tol 24] [--out dir] [--root dir] [--port 5200] [--json] [--quick] [--stops] [--no-sweep] [--no-slow] [--no-reduced] [--no-hidden] [--no-gl-fallback] [--no-visuals] [--no-address] [--no-rhythm] [--no-rhythm-expand] [--no-motion-hooks] [--no-tiles]');
+  console.error('usage: node consistency.mjs <url or file> [--widths 1440,1024,820,768,390] [--profile dir in the OS temp folder or .page-craft] [--category ..] [--audience ..] [--place ..] [--products ..] [--primary ..] [--known-brand] [--page tech|gaming|software|product|place|service] [--tech-subject] [--address-allow "a|b"] [--rhythm-widths 1440,768,390] [--tiles-tol 24] [--out dir] [--root dir] [--port 5200] [--json] [--quick] [--stops] [--no-sweep] [--no-slow] [--no-reduced] [--no-hidden] [--no-gl-fallback] [--no-visuals] [--no-address] [--no-rhythm] [--no-rhythm-expand] [--no-motion-hooks] [--no-tiles]');
   process.exit(2);
 }
 // a tablet is held upright: 820 (an iPad Air) is 1180 tall, 834 is 1194, 768 is 1024 (the judge's tablet: a full walk, not only the sweep's first screen)
@@ -4568,7 +4568,7 @@ let url = target, server = null, outDir, serveRoot = null;
 // the crops and report.json go to --out, else beside the page (a file) or to a temp folder (a URL): never into the
 // current directory
 const slug = (u) => String(u).replace(/^https?:\/\//i, '').replace(/[^\w.-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80) || 'page';
-if (/^https?:\/\//i.test(target)) outDir = resolve(OUT || join(tmpdir(), 'taste-skill-consistency', slug(target)));
+if (/^https?:\/\//i.test(target)) outDir = resolve(OUT || join(tmpdir(), 'page-craft-consistency', slug(target)));
 else {
   let file = resolve(/^file:/i.test(target) ? fileURLToPath(target) : target); // (file:///home/x keeps its slash)
   if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
@@ -4590,8 +4590,8 @@ else {
   // the default range is 5200-5299; a --port outside it gets that port and the next 9
   const port = await listenFree(server, PORT, PORT >= 5200 && PORT <= 5299 ? 5299 : PORT + 9);
   url = `http://127.0.0.1:${port}/${relative(root, file).split(sep).map(encodeURIComponent).join('/')}`;
-  // index.html keeps .taste-skill/consistency; about.html gets .taste-skill/consistency-about, so it never wipes index's crops
-  outDir = resolve(OUT || join(dirname(file), '.taste-skill', basename(file) === 'index.html' ? 'consistency' : 'consistency-' + slug(basename(file, extname(file)))));
+  // index.html keeps .page-craft/consistency; about.html gets .page-craft/consistency-about, so it never wipes index's crops
+  outDir = resolve(OUT || join(dirname(file), '.page-craft', basename(file) === 'index.html' ? 'consistency' : 'consistency-' + slug(basename(file, extname(file)))));
 }
 mkdirSync(outDir, { recursive: true });
 for (const f of readdirSync(outDir)) if (/^(sweep-)?\d{3,4}-.+\.jpg$/.test(f)) unlinkSync(join(outDir, f));
@@ -5188,7 +5188,7 @@ function lib() {
     if (r.height < 26 || r.height > 90 || r.width < 36 || (r.width > 460 && !(real && el.matches && el.matches(INTER) && r.width <= vwNow() + 1))) return null;
     const txt = String(el.innerText || el.value || '').trim().replace(/\s+/g, ' ');
     if (!txt || txt.length > 42 || txt.split(' ').length > 7) return null;
-    // an announcement pill over the headline ("Stackline 3.0 is here · Read the post", x.ai's launch pill) is a line of
+    // an announcement pill over the headline ("Stackline 3.0 is here · Read the post", a modern product site's launch pill) is a line of
     // news, not one of the page's buttons
     if (txt.split(' ').length >= 4 && el.matches && el.matches('.pill, [class*="announce"], [class*="badge"], [class*="eyebrow"], [class*="news"]')) return null;
     const c = CS(el);
@@ -7155,7 +7155,7 @@ function lib() {
       if (!judge) {
         // text only: no picture, icon, mock or effect of 24px or more anywhere in it
         const icon = [...s.querySelectorAll(VIS)].some((e) => { if (isSvgPart(e)) return false; const q = e.getBoundingClientRect(); return q.width >= 24 && q.height >= 24 && shown(e, q); });
-        // a closing call drawn as one great button (figma.com's full-width black slab) is its own picture
+        // a closing call drawn as one great button (a professional design site's full-width black slab) is its own picture
         const slab = s === lastMain && [...s.querySelectorAll('a[href], button')].some((e) => { const q = e.getBoundingClientRect(); if (q.width < 600 || q.height < 64 || !shown(e, q) || e.closest('details, summary, [role="tablist"]')) return false; const c = CS(e); return rgba(c.backgroundColor).a >= 0.3 || (c.backgroundImage && c.backgroundImage !== 'none'); });
         if (cover < 0.05 && !icon && !slab) out.push({ id: idOf(s), sel: sel(s), text: label(h || s), cover: Math.round(cover * 100), textOnly: true, quote: !!s.querySelector('blockquote, figure.quote, [class*="quote"], [class*="testimonial"]'), close: s === lastMain, doc: D({ left: r.left, top, width: r.width, height: H }) });
         continue;
@@ -9342,7 +9342,7 @@ const holdsAny = (text, list) => list.find((x) => holds(text, x)) || null;
 // page), a game's genre (on a gaming page only: "a co-op of farmers" is no genre), and a place named after a preposition
 // outside a Title Case run ("rides in the Black Forest", "from Vicosoprano" have one; "Roasted in Every Batch" has none:
 // a Title Case headline's place is passed with --place)
-const PLATFORMS = /\b(iOS|iPadOS|Android|macOS|Linux|Firefox|PlayStation|PS[45]|Xbox|Nintendo Switch|Zendesk|Shopify|GitHub|GitLab|Figma|Salesforce|HubSpot|SumUp|Zettle|Help Scout|VS ?Code|JetBrains)\b/;
+const PLATFORMS = /\b(iOS|iPadOS|Android|macOS|Linux|Firefox|PlayStation|PS[45]|Xbox|Nintendo Switch|Zendesk|Shopify|GitHub|GitLab|a professional design site|Salesforce|HubSpot|SumUp|Zettle|Help Scout|VS ?Code|JetBrains)\b/;
 const PLATFORM_WORDS = /\b(Windows|Chrome|Safari|Steam|Slack|Notion|Stripe)\b/;
 const GENRES = /\b(roguelikes?|roguelites?|rpgs?|role-playing game|platformers?|metroidvanias?|shooters?|fps|city-builders?|deck-?builders?|visual novel|mmos?|mobas?|co-?op|multiplayer|single-player|open-world|(strategy|puzzle|racing|survival|horror|sand-?box|simulation|sports|fighting|rhythm|adventure|action) games?)\b/i;
 const PLACE_AT = /\b(in|at|near|from|across|around)\s+(the\s+)?(?!(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|March|April|May|June|July|August|September|October|November|December)\b)(\p{Lu}\p{Ll}{2,})/gu;
@@ -9359,7 +9359,7 @@ const placeAt = (text) => {
 };
 // words of one trade that name the same goods (a category in one of them counts in any)
 const KIN = [['ceramics', 'ceramic', 'pottery', 'potter', 'stoneware', 'porcelain', 'tableware'], ['coffee', 'espresso', 'roastery', 'roaster', 'cafe'], ['guesthouse', 'guest house', 'inn', 'b&b', 'bed and breakfast', 'lodge'], ['bakery', 'bakehouse', 'bread', 'sourdough'], ['bicycle', 'bike', 'bikes', 'cycle']];
-const SECTION_NOUNS = terms('features,feature,terms,conditions,privacy,legal,pricing,prices,price,plans,plan,faq,questions,contact,menu,seasons,season,rooms,room,getting here,directions,visit,hours,opening times,location,address,map,about,team,customers,integrations,works with,how it works,reviews,testimonials,booking,book,order,specs,specifications,download,security,support,help,docs,blog,news,changelog,careers,jobs,press,shop,store,delivery,shipping,returns,warranty,gallery,photos,events,history,process,steps,services,products,product,apps,api,partners,compare,comparison,examples,templates,resources');
+const SECTION_NOUNS = terms('features,feature,terms,conditions,privacy,legal,pricing,prices,price,plans,plan,faq,questions,contact,menu,seasons,season,rooms,room,getting here,directions,visit,hours,opening times,location,address,map,about,team,customers,integrations,works with,how it works,reviews,testimonials,booking,book,order,specs,specifications,download,security,support,help,docs,blog,news,changelog,careers,jobs,press,shop,store,delivery,shipping,returns,warranty,preview,photos,events,history,process,steps,services,products,product,apps,api,partners,compare,comparison,examples,templates,resources');
 const VERBS = new Set('book buy order pre-order preorder reserve try start get download compare see watch read find join subscribe sign contact add send configure request call email message visit plan check apply create open view copy shop schedule talk chat log register rent hire claim explore ask save pay upgrade choose pick enquire inquire donate install wishlist'.split(' '));
 const BANNED = new Set(['learn more', 'read more', 'view more', 'show more', 'discover', 'discover more', 'explore', 'explore more', 'more', 'mehr erfahren', 'weitere infos', 'click here', 'find out more', 'see more', 'begin', 'an example', 'details', 'more info', 'go']);
 function copyTerms(P) {
@@ -9463,7 +9463,7 @@ const FAMILIES = (() => {
   return o;
 })();
 // the page's type: --type, or read from --category and the title ("Larkmoor: a guesthouse in ..." is a place)
-const PLACE_W = /\b(guest ?houses?|hotels?|hostels?|inns?|lodges?|cabins?|b ?& ?b|bed and breakfast|caf[eé]s?|coffee (bar|shop|house)|roaster(y|ies)|bars?|pubs?|restaurants?|bistros?|brasserie|bakery|bakeries|patisserie|deli|winery|brewery|distillery|gallery|museum|spa|salon|barber(shop)?|gym|venue|campsite|camping|apartments?|holiday homes?|chalets?|boutique|florist|bookshop|market hall|shop in|store in)\b/i;
+const PLACE_W = /\b(guest ?houses?|hotels?|hostels?|inns?|lodges?|cabins?|b ?& ?b|bed and breakfast|caf[eé]s?|coffee (bar|shop|house)|roaster(y|ies)|bars?|pubs?|restaurants?|bistros?|brasserie|bakery|bakeries|patisserie|deli|winery|brewery|distillery|preview|museum|spa|salon|barber(shop)?|gym|venue|campsite|camping|apartments?|holiday homes?|chalets?|boutique|florist|bookshop|market hall|shop in|store in)\b/i;
 const SOFT_W = /\b(app|apps|software|saas|platform|api|sdk|tool|tools|plugin|extension|dashboard|analytics|ai|assistant|editor|checker|proofreader|analysis|cloud|database|crm|automation)\b/i;
 const PRODUCT_W = /\b(bikes?|bicycles?|e-?bikes?|scooters?|kettles?|lamps?|chairs?|sofas?|speakers?|headphones?|earbuds?|watch(es)?|shoes?|sneakers?|bags?|backpacks?|mattress(es)?|cameras?|phones?|cars?|strollers?|prams?|knives|cookware|furniture|rings?|glasses|helmets?|tents?|boards?|grinders?|machines?|printers?|keyboards?|drones?)\b/i;
 let TYPE = '', KIND = '', KIND_FROM = '', TECH = false, NOKIND_TOLD = false;
@@ -9597,7 +9597,7 @@ function moreFindings(M, PG, first, later, vw, vh, T) {
     const heroC = PG.ctas.filter((c) => c.where === 'hero');
     // (a button showing less than 8px above the fold is not seen either; one cut further up is fold-cut's)
     heroC.forEach((c, i) => { if (c.doc.top >= vh - 8) push('fold-action', i === 0 ? 'FAIL' : 'WARN', c, `the hero's ${i === 0 ? 'main' : 'second'} button "${c.label.slice(0, 30)}" ${c.doc.top >= vh ? `starts ${Math.round(c.doc.top - vh)}px below` : `shows only ${Math.round(vh - c.doc.top)}px of itself at the bottom of`} the first screen (${vh}px tall): it is not seen on load`); });
-    // action-count: the main action shown on five or more buttons (figma.com shows its own three times)
+    // action-count: the main action shown on five or more buttons (a professional design site shows its own three times)
     if (first) {
       const main = (PRIMARY.trim() || (PG.ctas.find((c) => c.where === 'nav' && c.fill) || PG.ctas.find((c) => c.where === 'hero' && c.fill) || {}).label || '');
       const same = main ? PG.ctas.filter((c) => norm(c.label) === norm(main)) : [];
@@ -10304,7 +10304,7 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
       // hero actions: at most two (a study of fifteen sites: 0 to 2 on all of them)
       const heroC = PG.ctas.filter((c) => c.where === 'hero');
       // the nav's buttons repeating the hero's: two or more targets reached by both on the first screen (one shared main
-      // action is the norm: figma.com and x.ai both do it)
+      // action is the norm: well-known professional product sites both do it)
       { const navC = PG.ctas.filter((c) => c.where === 'nav' && c.href && c.doc.top < vh), dup = [...new Set(heroC.filter((c) => c.href && c.doc.top < vh && navC.some((d) => d.href === c.href)).map((c) => c.href))];
         if (dup.length >= 2) { const c0 = heroC.find((c) => c.href === dup[0]); later.push({ check: 'same-action', sev: 'WARN', id: c0.id, sel: c0.sel, text: c0.label, msg: `the first screen shows ${dup.length} actions twice, in the nav and in the hero (${dup.map((h) => `"${heroC.find((c) => c.href === h).label}"`).join(', ')})`, doc: c0.doc, more: navC.filter((d) => dup.includes(d.href)).map((d) => d.doc), fix: 'one action twice at most: the main one in the nav and the hero; give the hero\'s second button its own job or drop the nav\'s' }); } }
       if (heroC.length > 2) later.push({ check: 'copy-actions', sev: 'FAIL', id: heroC[2].id, sel: heroC[2].sel, text: heroC[2].label, msg: `${heroC.length} actions in the hero (${heroC.map((c) => `"${c.label}"`).join(', ')}); at most 2`, doc: heroC[2].doc, more: heroC.slice(0, 2).map((c) => c.doc) });
@@ -10901,7 +10901,7 @@ async function runWidth(cdp, helper, { w: width, h }, first) {
     }
     // one look at one height and one label size: a 44px and a 62px pill of one colour are two styles (the nav keeps its
     // own, smaller size); two buttons side by side share their height
-    // the close at its one large size (Figma's full-width "Get started" under the last line, system.css .btn--xl):
+    // the close at its one large size (a professional design site's full-width "Get started" under the last line, system.css .btn--xl):
     // one button the width of the column and taller than the rest is a size the page keeps for its close, not a
     // second style; two or more of them are judged like any other
     const xlOf = (b) => b.rect && b.rect.width >= Math.min(360, 0.85 * vw) && b.h >= 56;

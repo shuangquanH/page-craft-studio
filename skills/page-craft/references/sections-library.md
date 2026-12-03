@@ -287,7 +287,7 @@ When one feature matters more, use the bento.
 **At 1440.** `.section-head` with an h2 that runs on in grey. 48px below, `.grid` with four
 `article.card.card--row.span-6`, two boxes deep: on a light page `.card--open` (the title and lines
 on the page ground, the panel under them), on a dark page the card's box with `.panel.panel--flush`
-(x.ai's cards). Each card: the title, two lines in ink (16 to 20 words), then the panel (page CSS
+(a modern product site's cards). Each card: the title, two lines in ink (16 to 20 words), then the panel (page CSS
 `#<section> .panel { --p-h: 336px }`) holding a `.stage.stage--fade-b` with one pasted fragment:
 - `chat` `.at-rise.fit` (`--fit-max: 400px; --ax: max(24px, 50% - 200px)`, `--ay` and `--ay-sm`
   56px): out through the bottom by 24px or more; `search` or `stat` the same with `.to-edge`
@@ -364,7 +364,7 @@ main piece is cut by the bottom, never floating with ground on all four sides:
   `--w` and 56px down; a short one (`slider`, `toggles`) `.at-rise.fit` 40px down, cut below its
   second row.
 One small piece that shows the result (`cursor`, `notify`) only over a `window` or screenshot:
-`.at-over` its lower-right edge (`--bx: 24px; --by: -40px`), never over its first rows (Figma's
+`.at-over` its lower-right edge (`--bx: 24px; --by: -40px`), never over its first rows (a professional design site's
 panel with a small card over the product UI).
 A product or service: the frame holds the photograph of the part or the work the text names
 (`.frame--photo`, 628x471), never UI.
@@ -969,7 +969,7 @@ coloured social icons; effects in the footer.
 
 ## footer-dark
 
-**Job and use.** Figma's and x.ai's footer: a dark ground, the name set large, the link columns.
+**Job and use.** a professional design site's and a modern product site's footer: a dark ground, the name set large, the link columns.
 Software and product (the one dark band at the end).
 
 **At 1440.** `footer.closing.footer--dark.ground-inverse`: `.grid` with the company block on
@@ -1002,7 +1002,7 @@ the footer; a printed email or phone the brief does not give.
 ## footer-statement
 
 **Job and use.** The close and the footer as one designed slab on the page's lit ground (sand, sky,
-sage or painting): one big line, one full-width button, then the columns (Figma's close and footer).
+sage or painting): one big line, one full-width button, then the columns (a professional design site's close and footer).
 Tech only.
 
 **At 1440.** `footer.closing.footer--statement`: system.css insets it 8px from the window's sides

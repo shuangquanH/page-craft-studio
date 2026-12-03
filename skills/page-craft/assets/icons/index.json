@@ -317,7 +317,7 @@
   },
   {
    "id": "figma",
-   "name": "Figma",
+   "name": "a professional design site",
    "icon": "logos:figma",
    "tags": [
     "design"
@@ -4757,7 +4757,7 @@
   },
   {
    "id": "figma-file",
-   "name": "Figma file",
+   "name": "a professional design site file",
    "icon": "logos:figma",
    "ext": [
     "fig"

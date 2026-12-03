@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
-  taste-skill icons.mjs - the one resolver for real brand, file-type and interface icons, as local SVG files.
+  page-craft icons.mjs - the one resolver for real brand, file-type and interface icons, as local SVG files.
   Every icon comes from a pinned source on cdn.jsdelivr.net, is cached outside the site (the system temp folder) and is
   written into the site as a file (no runtime CDN, full colour kept) with an icons-credits.json beside it. diagram.js
   and every page read those files; nothing else resolves an icon, tints one or fetches one at runtime.
@@ -80,7 +80,7 @@ const siData = () => `${CDN}simple-icons@${SETS.si.ver}/data/simple-icons.json`;
 const siIcon = s => `${CDN}simple-icons@${SETS.si.ver}/icons/${s}.svg`;
 const setJson = s => `${CDN}${SETS[s].pkg}@${SETS[s].ver}/icons.json`;
 
-const CACHE = path.resolve(process.env.TASTE_SKILL_ICON_CACHE || path.join(os.tmpdir(), 'taste-skill-icons-cache'));
+const CACHE = path.resolve(process.env.TASTE_SKILL_ICON_CACHE || path.join(os.tmpdir(), 'page-craft-icons-cache'));
 const argv = process.argv.slice(2);
 const valueFlags = new Set(['out', 'set', 'tag', 'size', 'limit', 'base']);
 const flag = k => argv.includes('--' + k);
@@ -356,7 +356,7 @@ async function fetchCmd(idsOverride, quiet) {
       const size = +opt('size', (r.set === 'ui' || flag('mono')) && !tile ? 24 : 40);
       if (!SIZES.includes(size) && !(tile && TILES.includes(size))) console.error(`icons: size ${size} has no ic-${size} class in icon.css (${SIZES.join(' ')}), add one`);
       const k = r.w / r.h, wide = k > 1.8 && r.set !== 'ui';
-      /* the drawn shape decides the class: a landscape mark (Salesforce, AWS) or a portrait one (Google Docs, Figma) is sized
+      /* the drawn shape decides the class: a landscape mark (Salesforce, AWS) or a portrait one (Google Docs, a professional design site) is sized
          by icon.css so it fills a tile like a square mark does, instead of shrinking to fit a square box */
       const shape = r.set === 'ui' ? '' : wide ? ' ic-wide' : k > 1.25 ? ' ic-land' : k < 0.8 ? ' ic-tall' : '';
       const tileSize = TILES.includes(size) ? size : 40;
@@ -485,8 +485,8 @@ async function checkCmd() {
 
 /* ------------------------------------------------------------ measure: the true drawn box of every colour mark
    `measure` renders each curated colour mark once in headless Chrome (CPU WebGL flags, its own profile, closed by its
-   own PID; --profile: a folder of its own in the OS temp folder or the project's .taste-skill folder, never outside
-   the project, else .taste-skill/chrome-icons) and asks the browser for the box the drawing really fills (getBBox, with every transform, use and nested group
+   own PID; --profile: a folder of its own in the OS temp folder or the project's .page-craft folder, never outside
+   the project, else .page-craft/chrome-icons) and asks the browser for the box the drawing really fills (getBBox, with every transform, use and nested group
    resolved: the path-point reader above gives up on those). The boxes go into index.json "boxes" keyed by icon id, and
    fetch crops to them. Needs a Chrome (CHROME_PATH or the usual places); run it when the curated list changes. */
 async function measureCmd() {
@@ -494,15 +494,15 @@ async function measureCmd() {
   const { spawn, execFileSync } = await import('node:child_process');
   const idx = loadIndex();
   // default Chrome profile folder: --profile, else $TASTE_SKILL_TMP/chrome/<tool>-<pid>, else a fresh folder under the system temp dir
-  const defaultProfile = () => process.env.TASTE_SKILL_TMP ? path.join(process.env.TASTE_SKILL_TMP, 'chrome', 'icons-' + process.pid) : path.join(os.tmpdir(), 'taste-skill-icons-' + process.pid);
+  const defaultProfile = () => process.env.TASTE_SKILL_TMP ? path.join(process.env.TASTE_SKILL_TMP, 'chrome', 'icons-' + process.pid) : path.join(os.tmpdir(), 'page-craft-icons-' + process.pid);
   // a profile stays in the OS temp folder or the project: a relative --profile that leads out of this folder (or the folder
-  // itself) goes to .taste-skill/chrome-<name>
+  // itself) goes to .page-craft/chrome-<name>
   const inProject = (p, name) => {
     const abs = path.resolve(p), rel = path.relative(process.cwd(), abs);
     const out = !path.isAbsolute(p) && (rel === '..' || rel.startsWith('..' + path.sep) || path.isAbsolute(rel));
     if (rel !== '' && !out) return abs;
-    const to = path.join(process.cwd(), '.taste-skill', 'chrome-' + name);
-    console.error(`${name}: --profile ${p} ${out ? 'leads outside the project folder' : 'is the project folder itself'}; using ${to} (a profile goes in the OS temp folder or the project's .taste-skill folder)`);
+    const to = path.join(process.cwd(), '.page-craft', 'chrome-' + name);
+    console.error(`${name}: --profile ${p} ${out ? 'leads outside the project folder' : 'is the project folder itself'}; using ${to} (a profile goes in the OS temp folder or the project's .page-craft folder)`);
     return to;
   };
   const profile = opt('profile') ? inProject(opt('profile'), 'icons') : path.resolve(defaultProfile());

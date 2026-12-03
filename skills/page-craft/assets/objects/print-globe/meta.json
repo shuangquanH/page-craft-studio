@@ -29,7 +29,7 @@
     "host": "An empty element. In a .panel, .panel__screen or .frame it fills it (position absolute, inset 0) and prints over the panel's ground; anywhere else give it a size."
   },
   "place": {
-    "card": "transparent over the panel's ground, large, cut by the bottom-left edge so the bottom-right corner stays clear for the pause button (an x.ai or Figma feature card); in a panel about as tall as wide (a phone) it is cut less. auto.js uses it for an object in a .panel.",
+    "card": "transparent over the panel's ground, large, cut by the bottom-left edge so the bottom-right corner stays clear for the pause button (an a professional product site feature card); in a panel about as tall as wide (a phone) it is cut less. auto.js uses it for an object in a .panel.",
     "tile": "transparent, whole and standing low in a square .panel--top tile, the card's title and text under it. auto.js uses it in a .panel--top.",
     "hero": "transparent, large, right of centre in a wide .frame, the text in the clear left half; in a frame about as tall as wide (a phone) it sits smaller and low, under the text. auto.js uses it in a .frame.",
     "none": "outside a panel or frame: centred on its own paper (the demo page). data-print-place=\"none\" asks for it anywhere."

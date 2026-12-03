@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
-  scenes/_demo/shoot.mjs - the big scenes' own tools (taste-skill, references/scenes.md). Node 22+, no packages.
+  scenes/_demo/shoot.mjs - the big scenes' own tools (page-craft, references/scenes.md). Node 22+, no packages.
 
     node assets/scenes/_demo/shoot.mjs index [--out <file|dir>] [--in-skill]
          scan assets/scenes/<id>/meta.json into index.json. It writes to --out, else to the project's own
@@ -30,7 +30,7 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DIR = path.resolve(HERE, '..');                   // assets/scenes
-const ROOT = path.resolve(DIR, '..', '..');             // the taste-skill folder
+const ROOT = path.resolve(DIR, '..', '..');             // the page-craft folder
 const INDEX = path.join(DIR, 'index.json');
 const IN_SKILL = fs.existsSync(path.join(ROOT, 'SKILL.md'));   // this assets/scenes is the installed skill's own
 const FITS = ['hero', 'statement', 'product', 'between', 'closing'];
@@ -224,7 +224,7 @@ async function chrome(profile, W, H) {
 
 /* ------------------------------------------------------------------ shoot */
 // default Chrome profile folder: --profile, else $TASTE_SKILL_TMP/chrome/<tool>-<pid>, else a fresh folder under the system temp dir
-const defaultProfile = () => process.env.TASTE_SKILL_TMP ? path.join(process.env.TASTE_SKILL_TMP, 'chrome', 'scenes-' + process.pid) : path.join(os.tmpdir(), 'taste-skill-scenes-' + process.pid);
+const defaultProfile = () => process.env.TASTE_SKILL_TMP ? path.join(process.env.TASTE_SKILL_TMP, 'chrome', 'scenes-' + process.pid) : path.join(os.tmpdir(), 'page-craft-scenes-' + process.pid);
 const profileOf = () => { const p = opt('profile'); return p && p !== true ? p : defaultProfile(); };
 async function cmdShoot() {
   const out = opt('out'); const profile = profileOf();

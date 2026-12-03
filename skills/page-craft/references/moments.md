@@ -4,7 +4,7 @@ A moment is the award-site part of a page (house rule 8): the one place, or two,
 something a visitor remembers, in a section of its own; besides it the page has only the hero's
 entrance and the hover layer (`motion.md`, The rule). Each is a folder in `assets/moments/<id>/`
 (`moment.js`, `moment.css`, `meta.json`, a full `demo.html`); `index.json` lists them,
-`gallery.html` links the demos and `moments.js` runs them. Eighteen folders: five retired
+`preview.html` links the demos and `moments.js` runs them. Eighteen folders: five retired
 (`headline-arrives`, `closing-lift`, `lines-rise`, `window-parallax`, `word-rotate`), and thirteen
 dealt by kind (below).
 
@@ -41,10 +41,10 @@ A moment counts against a tech page's big scene (`effects-usage.md`) as one of i
 ```bash
 # a place, product or service page: one on a short page, two on eight sections or more
 node <skill>/scripts/moments.mjs pick --page place|product|service --count 1|2 --fits section,statement \
-  --photo --history .taste-skill/history.json
+  --photo --history .page-craft/history.json
 # a software, gaming or tech page (less a hero moment)
 node <skill>/scripts/moments.mjs pick --page <kind> --count 1|2 --fits section,statement \
-  [--scene <id>] [--effects <ids>] [--contexts <n>] [--photo] --history .taste-skill/history.json
+  [--scene <id>] [--effects <ids>] [--contexts <n>] [--photo] --history .page-craft/history.json
 # a hero moment on tech (0 or 1): the same with --count 1 --fits hero; kept only when the dealt hero lists it
 ```
 

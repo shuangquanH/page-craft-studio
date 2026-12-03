@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
 <!--
-  The gallery of the taste-skill effects kit (scripts/fx-gallery.template.html). It is built on the kit
+  The preview of the page-craft effects kit (scripts/fx-preview.template.html). It is built on the kit
   itself: system.css for the page, ui/cards.css for every card, the layouts of ui/cards.html, the
-  components and the objects. Its asset root is "../" (assets/effects/gallery.html); the publish
+  components and the objects. Its asset root is "../" (assets/effects/preview.html); the publish
   command of scripts/effects.mjs moves it to "./" and copies every file it loads beside it.
 
   Light on a laptop GPU: every still ground is drawn once and kept as a picture (ui.grounds); the hero,
@@ -111,7 +111,7 @@
   .hero__cap b { color: var(--ink); font-weight: 500; }
   .hero__cap .acts { display: flex; gap: 20px; }
 
-  /* the dock: the hero effect's own settings, live (Figma's Texture card), anchored top-right in the frame */
+  /* the dock: the hero effect's own settings, live (a professional design site's Texture card), anchored top-right in the frame */
   html[data-kind="light"] { --dock-bg: #ffffff; --dock-ink: #0f0f0e; --dock-muted: #6b6b66; --dock-line: rgb(15 15 14 / .1); --dock-track: rgb(15 15 14 / .12); }
   html[data-kind="dark"] { --dock-bg: #1a1b1e; --dock-ink: #f2f2ef; --dock-muted: #8f9094; --dock-line: rgb(255 255 255 / .1); --dock-track: rgb(255 255 255 / .14); }
   html[data-kind="colour"] { --dock-bg: #ffffff; --dock-ink: #0f0f0e; --dock-muted: #5b5f6e; --dock-line: rgb(0 20 120 / .12); --dock-track: rgb(0 20 120 / .14); }
@@ -145,7 +145,7 @@
   @media (min-width: 900px) { .hero__cap { display: none; } }
   @media (max-width: 899px) { .dock { display: none; } }
 
-  /* ---------------------------------------------------------------- section heads (Figma: ink, then the grey sentence) */
+  /* ---------------------------------------------------------------- section heads (a professional design site: ink, then the grey sentence) */
   .sec-intro { display: flex; justify-content: space-between; align-items: end; gap: 24px 48px; flex-wrap: wrap; margin-bottom: 40px; }
   .sec-intro h2 { max-width: 22ch; font-size: clamp(32px, 1.8vw + 18px, 48px); line-height: 1.08; letter-spacing: -0.035em; font-weight: 500; text-wrap: balance; }
   .sec-intro h2 span { color: var(--muted); }
@@ -224,7 +224,7 @@
   .use__meta p { grid-column: 2; color: var(--muted); font-size: 15px; line-height: 1.55; max-width: 64ch; }
   .use__pick { grid-column: 2; margin-top: 10px; }
   .use__stage { position: relative; min-width: 0; }
-  /* a small control on a lit, focal ground (Figma's Texture tile), never on an even one */
+  /* a small control on a lit, focal ground (a professional design site's Texture tile), never on an even one */
   .use__box { position: relative; isolation: isolate; overflow: clip; display: grid; place-items: center; min-height: 400px; padding: 56px 32px; border-radius: 20px; background: var(--card); }
   .use__box::after { content: ""; position: absolute; inset: 0; z-index: 4; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px var(--line); }
   .use__ground { position: absolute; inset: 0; z-index: 0; border-radius: inherit; }
@@ -246,7 +246,7 @@
   /* before its print is drawn (or while it waits for a free context) a photograph shows greyed into the page */
   .photos .shot__frame > img { filter: grayscale(1) contrast(1.06); opacity: .92; mix-blend-mode: multiply; }
   html:not([data-kind="light"]) .photos .shot__frame > img { opacity: .85; mix-blend-mode: screen; }
-  /* scenes: x.ai's tab list at the left, one stage at the right (one WebGL context, whichever scene is picked) */
+  /* scenes: a modern product site's tab list at the left, one stage at the right (one WebGL context, whichever scene is picked) */
   .scene-tabs { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 48px; align-items: start; }
   .scene-list { display: grid; border-top: 1px solid var(--line); }
   .scene-tab { display: grid; gap: 8px; padding: 20px 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--muted); text-align: left; font: inherit; cursor: pointer; }
@@ -457,7 +457,7 @@
           <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="1.5" fill="currentColor"/><rect x="11" y="2" width="7" height="7" rx="1.5" fill="currentColor" opacity=".55"/><rect x="2" y="11" width="7" height="7" rx="1.5" fill="currentColor" opacity=".3"/><rect x="11" y="11" width="7" height="7" rx="1.5" fill="currentColor" opacity=".8"/></svg>
           <span>Effects library</span>
         </a>
-        <p>Part of the taste-skill kit. Still grounds are drawn once and kept as pictures; only what you point at, or what moves in view, uses the graphics chip.</p>
+        <p>Part of the page-craft kit. Still grounds are drawn once and kept as pictures; only what you point at, or what moves in view, uses the graphics chip.</p>
       </div>
       <nav class="foot__cols" id="foot-cols" aria-label="Footer"></nav>
     </div>
@@ -813,7 +813,7 @@
   }
 
   /* ---------------------------------------------------------------- 2. cards: the layouts of ui/cards.html */
-  // the layouts are read from ui/cards.html at load, so the gallery always shows the kit's current cards;
+  // the layouts are read from ui/cards.html at load, so the preview always shows the kit's current cards;
   // its page styles are kept to the layouts with @scope
   function scopeCSS(css, scope) {
     css = css.replace(/\/\*[\s\S]*?\*\//g, '');
@@ -945,7 +945,7 @@
   for (const b of $$('#card-theme button')) b.addEventListener('click', () => setCardTheme(b.dataset.themeSet));
 
   /* ---------------------------------------------------------------- the deal: the hero, then the card grounds */
-  const HISTORY_KEY = 'fx-gallery-history';
+  const HISTORY_KEY = 'fx-preview-history';
   const readHistory = () => { try { const h = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]'); return Array.isArray(h) ? h : []; } catch { return []; } };
   const writeHistory = h => { try { localStorage.setItem(HISTORY_KEY, JSON.stringify(h.slice(-100))); } catch { /* no storage */ } };
   let dealSeed = q.get('deal') || null;

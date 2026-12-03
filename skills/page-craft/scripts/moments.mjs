@@ -1,17 +1,17 @@
 #!/usr/bin/env node
 /*
-  moments.mjs - the creative moments command line (taste-skill, references/moments.md).
+  moments.mjs - the creative moments command line (page-craft, references/moments.md).
 
     node scripts/moments.mjs index                      scan assets/moments/<id>/meta.json into index.json
     node scripts/moments.mjs list [--kind text] [--fits hero] [--page tech] [--json]
-    node scripts/moments.mjs pick --page tech|gaming|software|place|product|service --count 1|2 --seed S --history .taste-skill/history.json
+    node scripts/moments.mjs pick --page tech|gaming|software|place|product|service --count 1|2 --seed S --history .page-craft/history.json
                                   [--scene <id>] [--effects a,b] [--contexts n]
                                   [--exclude a,b] [--kind text,scroll] [--fits hero,section] [--photo] [--json]
     node scripts/moments.mjs check <page.html> [--page tech] [--scene <id>] [--effects a,b] [--contexts n]
                                   audit a built page: its moments, the still rule, cards, the WebGL budget
-    node scripts/moments.mjs gallery                    write assets/moments/gallery.html (every demo, one page)
-    node scripts/moments.mjs serve --port 5720          static server for the taste-skill folder (5720-5729)
-    node scripts/moments.mjs shoot --out <out-dir> --profile <profile-dir in the OS temp folder or .taste-skill>
+    node scripts/moments.mjs preview                    write assets/moments/preview.html (every demo, one page)
+    node scripts/moments.mjs serve --port 5720          static server for the page-craft folder (5720-5729)
+    node scripts/moments.mjs shoot --out <out-dir> --profile <profile-dir in the OS temp folder or .page-craft>
                                   [--only a,b] [--widths 1440,390] [--states start,middle,end] [--port 5720] [--reduced]
                                   [--probe "<js expression>"]   (its value is printed after every state)
     node scripts/moments.mjs sheet --out <out-dir>        rebuild index.html from the shots in that folder
@@ -298,19 +298,19 @@ async function cmdServe(a) {
   const port = +(a.port || 5720);
   if (port < 5720 || port > 5729) die('serve: use a port from 5720 to 5729');
   await server(port);
-  console.log(`serving ${ROOT} at http://127.0.0.1:${port}/  (demos: /assets/moments/<id>/demo.html, gallery: /assets/moments/gallery.html)`);
+  console.log(`serving ${ROOT} at http://127.0.0.1:${port}/  (demos: /assets/moments/<id>/demo.html, preview: /assets/moments/preview.html)`);
 }
 
-/* ------------------------------------------------------------------ gallery */
-function cmdGallery() {
+/* ------------------------------------------------------------------ preview */
+function cmdPreview() {
   const idx = readIndex();
   const shown = idx.moments.filter(m => !m.retired);
   const rows = shown.map(m => `<li><a href="${m.id}/demo.html"><b>${m.name}</b> <span>${m.kind} · ${m.fits.join(', ')} · ${m.trigger}${m.webgl ? ' · WebGL' : ''} · ${m.pages.join(', ')}</span><p>${m.look}</p><p class="ph">Phone and reduced motion: ${m.phone}</p></a></li>`).join('\n');
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Moments</title>
 <style>body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#111;background:#fff;padding:48px 24px}h1{font-size:28px;font-weight:500;margin:0 0 8px}p.lead{color:#555;margin:0 0 32px;max-width:60ch}ul{list-style:none;padding:0;margin:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}li a{display:block;padding:16px 20px;border:1px solid #e5e5e5;border-radius:12px;color:inherit;text-decoration:none}li a:hover{border-color:#999}li b{font-weight:500}li span{display:block;color:#666;font-size:13px;margin:2px 0 6px}li p{margin:0;color:#333;font-size:14px}li p.ph{margin-top:6px;color:#666;font-size:13px}</style></head>
 <body><h1>Moments</h1><p class="lead">${shown.length} creative moments, one or two a page on every kind; a place, product or service page is dealt only the photo- and type-led ones that list it (references/moments.md). Each link is a full demo page; the moment is marked data-moment in its source.</p><ul>${rows}</ul></body></html>`;
-  fs.writeFileSync(path.join(DIR, 'gallery.html'), html);
-  console.log(`wrote ${path.join(DIR, 'gallery.html')} (${shown.length} moments)`);
+  fs.writeFileSync(path.join(DIR, 'preview.html'), html);
+  console.log(`wrote ${path.join(DIR, 'preview.html')} (${shown.length} moments)`);
 }
 
 /* ------------------------------------------------------------------ shoot */
@@ -321,19 +321,19 @@ function findChrome() {
   return f;
 }
 // a profile stays in the OS temp folder or the project: a relative --profile that leads out of this folder (or the folder
-// itself) goes to .taste-skill/chrome-<name>
+// itself) goes to .page-craft/chrome-<name>
 const inProject = (p, name) => {
   const abs = path.resolve(p), rel = path.relative(process.cwd(), abs);
   const out = !path.isAbsolute(p) && (rel === '..' || rel.startsWith('..' + path.sep) || path.isAbsolute(rel));
   if (rel !== '' && !out) return abs;
-  const to = path.join(process.cwd(), '.taste-skill', 'chrome-' + name);
-  console.error(`${name}: --profile ${p} ${out ? 'leads outside the project folder' : 'is the project folder itself'}; using ${to} (a profile goes in the OS temp folder or the project's .taste-skill folder)`);
+  const to = path.join(process.cwd(), '.page-craft', 'chrome-' + name);
+  console.error(`${name}: --profile ${p} ${out ? 'leads outside the project folder' : 'is the project folder itself'}; using ${to} (a profile goes in the OS temp folder or the project's .page-craft folder)`);
   return to;
 };
 async function cmdShoot(a) {
   const out = a.out && a.out !== true ? path.resolve(a.out) : die('shoot: pass --out <dir>');
   // default Chrome profile folder: --profile, else $TASTE_SKILL_TMP/chrome/<tool>-<pid>, else a fresh folder under the system temp dir
-  const defaultProfile = () => process.env.TASTE_SKILL_TMP ? path.join(process.env.TASTE_SKILL_TMP, 'chrome', 'moments-' + process.pid) : path.join(os.tmpdir(), 'taste-skill-moments-' + process.pid);
+  const defaultProfile = () => process.env.TASTE_SKILL_TMP ? path.join(process.env.TASTE_SKILL_TMP, 'chrome', 'moments-' + process.pid) : path.join(os.tmpdir(), 'page-craft-moments-' + process.pid);
   const profile = a.profile && a.profile !== true ? inProject(a.profile, 'moments') : defaultProfile();
   const port = +(a.port || 5720);
   const widths = (list(a.widths) || ['1440', '390']).map(Number);
@@ -561,7 +561,7 @@ if (isMain) {
   else if (cmd === 'list') cmdList(a);
   else if (cmd === 'pick') cmdPick(a);
   else if (cmd === 'check') cmdCheck(a);
-  else if (cmd === 'gallery') cmdGallery();
+  else if (cmd === 'preview' || cmd === 'preview') cmdPreview();
   else if (cmd === 'serve') cmdServe(a);
   else if (cmd === 'shoot') cmdShoot(a);
   else if (cmd) die(`unknown command "${cmd}"`);

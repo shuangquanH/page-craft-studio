@@ -149,7 +149,7 @@
   {
    "id": "photo",
    "name": "Full-bleed photograph, the words on its calm side",
-   "from": "Aman, Ace Hotel, Le Labo, Cowboy, x.ai's film section",
+   "from": "Aman, Ace Hotel, Le Labo, Cowboy, a modern product site's film section",
    "demo": "hero-photo.html",
    "job": "A place or a product with one strong photograph that has a calm area for the words: sky, a wall, cloud, shadow. Never for a software product (its own UI leads); a game with key art is dealt it, and a game without art files is printed it (--has setting): the game's name as the h1, set large in the box or straight on a dark calm part of a stand-in photograph of its setting (photos.mjs search), never an effect in its place.",
    "types": {
@@ -217,7 +217,7 @@
   {
    "id": "product",
    "name": "Product stage with one object",
-   "from": "Figma's hero row, Apple product pages, Cowboy, Teenage Engineering",
+   "from": "a professional design site's hero row, Apple product pages, Cowboy, Teenage Engineering",
    "demo": "hero-product.html",
    "job": "The product itself, big, under one head row: the headline left, the lead and the buttons right. A render or a cut-out stands on the page's own ground across the wrap (no box, no gradient, no radius), its widest view (a bike's side) spanning 80% or more of the wrap at 1440; a product photograph runs edge to edge down to the fold, cropped so the product spans 80% or more of the wrap. Nothing on the product: no hotspots by default (the parts are named in the sections below). A product or hardware without photographs of its own: a stand-in photograph of the same kind of thing (photos.mjs search), listed in the report; its product render (assets/objects/product-render), a still, only when the brief asks for 3D or a render. A game puts its name in the h1 (or its wordmark above it), the launch date or status in the lead, and the stage holds its key art (a rendered hero object or world only when the brief asks for 3D; a print or scene keeps the lit stage), an effect allowed only behind it.",
    "types": {
@@ -464,7 +464,7 @@
   {
    "id": "word",
    "name": "Oversized headline with one live word",
-   "from": "x.ai ('for everything you build / imagine / search'), Vercel, Stripe Sessions",
+   "from": "a modern product site ('for everything you build / imagine / search'), Vercel, Stripe Sessions",
    "demo": "hero-word.html",
    "job": "Type does the work, for a brief without a strong photograph: an oversized headline across the container where one word changes (what you move, where you ship, who it is for), then a foot row with the line and the buttons on the left half and four facts as a column on the right half.",
    "types": {
@@ -558,7 +558,7 @@
   {
    "id": "film",
    "name": "Cinema frame: the film's poster with the words on it",
-   "from": "x.ai ('Play, We recently hired a new teammate'), Apple, Cowboy, Netlify, tour operators",
+   "from": "a modern product site ('Play, We recently hired a new teammate'), Apple, Cowboy, Netlify, tour operators",
    "demo": "hero-film.html",
    "job": "One rounded frame on the container's lines fills the first screen less 16px; the film's poster in it, the headline, the line and the buttons on its dark foot ( For a client with a real film, or a strong photograph with a calm dark foot.",
    "types": {
@@ -747,8 +747,8 @@
   },
   {
    "id": "triptych",
-   "name": "Headline, collage, button (Figma's hero)",
-   "from": "figma.com ('The full-stack creative canvas')",
+   "name": "Headline, collage, button (a professional design site's hero)",
+   "from": "a professional design site ('The full-stack creative canvas')",
    "demo": "hero-triptych.html",
    "job": "Three columns: the headline on the left, a collage of three to five pieces in the middle that changes set every 2.8 s, one large button on the right line. For a product with many outputs: a design tool, a menu or print tool, a shop with several lines.",
    "types": {
@@ -819,8 +819,8 @@
   },
   {
    "id": "centred",
-   "name": "Centred headline over one window (x.ai's hero)",
-   "from": "x.ai ('Meet Grok Bot'), Cursor, Raycast, Vercel",
+   "name": "Centred headline over one window (a modern product site's hero)",
+   "from": "a modern product site ('Meet Grok Bot'), Cursor, Raycast, Vercel",
    "demo": "hero-centred.html",
    "job": "Software whose product is one window or one assistant: a news pill, a centred headline with the mark inline, a grey line, two pill buttons, then the window rising out of a lit frame that takes the rest of the first screen and fades into the ground at the hero's foot.",
    "types": {

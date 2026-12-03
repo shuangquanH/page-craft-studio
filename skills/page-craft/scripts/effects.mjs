@@ -1,23 +1,21 @@
 #!/usr/bin/env node
 /*
-  effects.mjs - the effects kit command line (taste-skill).
+  effects.mjs - the effects kit command line (page-craft).
 
     node scripts/effects.mjs index                 scan assets/effects/<id>/meta.json into index.json
     node scripts/effects.mjs list [--json] [--on hero] [--palette dark] [--family light] [--quiet]
     node scripts/effects.mjs pick --page tech|gaming|software --palette light|dark|colour --slots card,card,hero [--seed S]
                                   [--history file.json] [--exclude a,b] [--quiet] [--tech-subject] [--json]
     node scripts/effects.mjs pick --page software --palette light --count 3 --on card [...]   (one kind of slot)
-    node scripts/effects.mjs gallery [--palettes file]     write assets/effects/gallery.html and lab.html
-    node scripts/effects.mjs publish [--out publish]       the gallery as one folder: index.html, system.css,
-                                                           effects/, ui/, components/, objects/ and files.json
-                                                           (relative paths only; rerun after the assets change)
-    node scripts/effects.mjs serve --port 5230             static server for the taste-skill folder
+    node scripts/effects.mjs preview [--palettes file]     write assets/effects/preview.html and lab.html
+                                                           from the templates in scripts/
+    node scripts/effects.mjs serve --port 5230             static server for the page-craft folder
     node scripts/effects.mjs shot --url URL --out file.png --profile DIR [--w 1440 --h 900 --dpr 1
                                   --wait 1500 --full --reduced --gpu]
     node scripts/effects.mjs perf --url URL --profile DIR [--seconds 5 --w 1440 --h 900 --gpu]
-                                  (DIR: a folder of its own in the OS temp folder or the project's .taste-skill
+                                  (DIR: a folder of its own in the OS temp folder or the project's .page-craft
                                   folder, never outside the project; a relative one that leads out of the current
-                                  folder is replaced, with a warning, by .taste-skill/chrome-fx)
+                                  folder is replaced, with a warning, by .page-craft/chrome-fx)
 
   pick: one effect per slot (card = a card group, hero = the hero frame or a large split frame, band =
   a full-width band or the closing call to action), at random, weighted against the history file's last
@@ -44,7 +42,7 @@ import { pageKind } from './moments.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FX = path.join(ROOT, 'assets', 'effects');
 const INDEX = path.join(FX, 'index.json');
-const TEMPLATE = path.join(ROOT, 'scripts', 'fx-gallery.template.html');
+const TEMPLATE = path.join(ROOT, 'scripts', 'fx-preview.template.html');
 const LAB_TEMPLATE = path.join(ROOT, 'scripts', 'fx-lab.template.html');
 const PALETTE_SOURCES = [path.join(ROOT, 'library', 'palettes.json')];
 const PRESETS = { light: 'moss-sand', dark: 'blue-black-cornflower', colour: 'cobalt-field' };
@@ -194,7 +192,7 @@ function readHistory(file) {
 async function pick(a) {
   const idx = await readIndex();
   // --palette is required: only effects made for the page's ground (meta.palettes) are dealt. The
-  // dealing itself is assets/effects/pick.js, which the gallery runs in the browser too.
+  // dealing itself is assets/effects/pick.js, which the preview runs in the browser too.
   if (!a.palette || a.palette === true) die('pick: pass --palette light, dark or colour (the kind of the page\'s ground)');
   // the page's kind gates the deal: no shader for a cafe, a shop, a guesthouse or a service page (moments.mjs and backgrounds/pick.mjs refuse the same way)
   const pgWord = a.page != null && a.page !== true ? a.page : a.type;
@@ -233,7 +231,7 @@ async function pick(a) {
   else console.log(out.join('\n'));
 }
 
-/* ------------------------------------------------------------------ gallery */
+/* ------------------------------------------------------------------ preview */
 
 function readPalettes(file) {
   const src = file ? [file] : PALETTE_SOURCES;
@@ -243,115 +241,22 @@ function readPalettes(file) {
       return raw.map(p => ({ id: p.id, name: p.name, bg: p.bg, surface: p.surface, ink: p.ink, muted: p.muted, accent: p.accent, accentInk: p.accentInk }));
     }
   }
-  die('gallery: no palettes.json found (pass --palettes <file>)');
+  die('preview: no palettes.json found (pass --palettes <file>)');
 }
 
-async function gallery(a) {
+async function preview(a) {
   await buildIndex();
   const pals = readPalettes(a.palettes);
-  // gallery.html: the showpiece (every effect, a random pick, the feature cards); lab.html: the
+  // preview.html: the showpiece (every effect, a random pick, the feature cards); lab.html: the
   // workbench (sliders for every param, card, wide and hero layouts, sample text on the effect)
-  for (const [tpl, name] of [[TEMPLATE, 'gallery.html'], [LAB_TEMPLATE, 'lab.html']]) {
+  for (const [tpl, name] of [[TEMPLATE, 'preview.html'], [LAB_TEMPLATE, 'lab.html']]) {
     const html = fs.readFileSync(tpl, 'utf8')
       .replace('/*PALETTES*/', JSON.stringify(pals).replace(/</g, '\\u003c'))
       .replace('/*PRESETS*/', JSON.stringify(PRESETS));
     fs.writeFileSync(path.join(FX, name), html);
   }
-  console.log(`gallery.html and lab.html: ${pals.length} palettes; presets ${Object.values(PRESETS).join(', ')}`);
-  console.log('open it over http, e.g. node scripts/effects.mjs serve --port 5230 then /assets/effects/gallery.html');
-}
-
-/* ------------------------------------------------------------------ publish */
-
-/*
-  publish: one folder that runs on its own, for the gallery artifact. index.html is the gallery
-  (scripts/fx-gallery.template.html) and next to it a copy of the assets it loads, in the same layout
-  as assets/ so every relative import inside them still works:
-    system.css                      the page system the gallery is built on
-    effects/                        fx.js, pick.js, index.json, <id>/effect.js, lab.html (the workbench)
-    ui/                             ui.js, base.css, cards.css, cards.html (the card layouts the gallery
-                                    shows), index.json and every fragment folder
-    components/                     shared.js, base.css and every fx-* folder
-    objects/                        the print core, the scene kit, the photo kit with its photographs
-                                    and every object folder
-  Demo, lab and readme pages of the parts are left out. files.json lists every file except index.html
-  and shots/. Run it again after the assets change: it starts from a clean copy each time (shots/ stays).
-  It writes nothing into assets/.
-*/
-const PUBLISH_PARTS = ['system.css', 'effects', 'ui', 'components', 'objects'];
-const PUBLISH_EXT = new Set(['.js', '.json', '.css', '.html', '.png', '.jpg', '.jpeg', '.webp', '.svg', '.woff2']);
-// pages and notes for people working on a part, never loaded by the gallery
-const PUBLISH_SKIP = [
-  /(^|\/)_lab(\/|\.html$)/, /(^|\/)demo\.(html|css|js)$/, /(^|\/)make-fallbacks\.html$/, /(^|\/)README\.md$/,
-  /^effects\/(gallery|lab)\.html$/, /^effects\/[^/]+\/meta\.json$/, /^(ui|components)\/index\.html$/,
-  /^objects\/_print-core\/cards\.html$/, /^ui\/apps\/.*\.(png|jpg)$/,
-];
-
-function walk(dir, base = dir) {
-  const out = [];
-  for (const d of fs.readdirSync(dir, { withFileTypes: true })) {
-    const f = path.join(dir, d.name);
-    if (d.isDirectory()) out.push(...walk(f, base));
-    else out.push(path.relative(base, f).split(path.sep).join('/'));
-  }
-  return out;
-}
-
-async function publish(a) {
-  const out = path.resolve(a.out && a.out !== true ? a.out : path.join(ROOT, 'publish'));
-  if (out === ROOT || out === path.parse(out).root || out.startsWith(path.join(ROOT, 'assets'))) die(`publish: refusing to write into ${out}`);
-  const ASSETS = path.join(ROOT, 'assets');
-  const idx = JSON.parse(fs.readFileSync(INDEX, 'utf8'));
-  for (const e of idx.effects) if (!fs.existsSync(path.join(FX, e.id, 'effect.js'))) die(`publish: index.json lists ${e.id} but ${e.id}/effect.js is missing (run: node scripts/effects.mjs index)`);
-  if (!fs.existsSync(path.join(ASSETS, 'ui', 'cards.html'))) die('publish: assets/ui/cards.html is missing (the gallery shows its card layouts)');
-
-  // the page: the template with its asset root moved from assets/effects/ (../) to the folder itself (./)
-  const ROOT_DEV = '<script id="paths" type="application/json">{"root": "../"}</script>';
-  let page = fs.readFileSync(TEMPLATE, 'utf8');
-  if (!page.includes(ROOT_DEV)) die('publish: the template has no paths block ({"root": "../"})');
-  const [head, rest] = page.split('<!--assets-->');
-  if (!rest || !rest.includes('<!--/assets-->')) die('publish: the template has no <!--assets--> ... <!--/assets--> block of stylesheet links');
-  const [links, tail] = rest.split('<!--/assets-->');
-  page = head + '<!--assets-->' + links.replaceAll('href="../', 'href="./') + '<!--/assets-->' + tail;
-  page = page.replace(ROOT_DEV, '<script id="paths" type="application/json">{"root": "./"}</script>')
-    .replace('/*PRESETS*/', JSON.stringify(PRESETS));
-  if (/(href|src)="\.\.\//.test(page)) die('publish: the page still points at ../ outside the assets block');
-
-  fs.mkdirSync(out, { recursive: true });
-  // a fresh copy each time; screenshots in shots/ stay
-  for (const n of ['index.html', 'files.json', ...PUBLISH_PARTS]) fs.rmSync(path.join(out, n), { recursive: true, force: true });
-  const files = [];
-  const put = (rel, data) => {
-    const f = path.join(out, rel);
-    fs.mkdirSync(path.dirname(f), { recursive: true });
-    fs.writeFileSync(f, data);
-    if (rel !== 'index.html') files.push(rel);
-  };
-  put('index.html', page);
-  for (const part of PUBLISH_PARTS) {
-    const src = path.join(ASSETS, part);
-    if (!fs.existsSync(src)) die(`publish: assets/${part} is missing`);
-    const list = fs.statSync(src).isDirectory() ? walk(src).map(f => `${part}/${f}`) : [part];
-    for (const rel of list) {
-      if (!PUBLISH_EXT.has(path.extname(rel).toLowerCase())) continue;
-      if (PUBLISH_SKIP.some(re => re.test(rel))) continue;
-      // effects: only the runtime, the index and the effects it lists
-      if (part === 'effects' && !/^effects\/(fx\.js|pick\.js|index\.json|[a-z0-9-]+\/effect\.js)$/.test(rel)) continue;
-      if (part === 'effects' && /\/effect\.js$/.test(rel) && !idx.effects.some(e => rel === `effects/${e.id}/effect.js`)) continue;
-      put(rel, fs.readFileSync(path.join(ASSETS, rel)));
-    }
-  }
-  // the parameter workbench, linked from the gallery's footer (rendered here, not into assets/)
-  put('effects/lab.html', fs.readFileSync(LAB_TEMPLATE, 'utf8')
-    .replace('/*PALETTES*/', JSON.stringify(readPalettes(a.palettes)).replace(/</g, '\\u003c'))
-    .replace('/*PRESETS*/', JSON.stringify(PRESETS)));
-
-  files.sort();
-  const bytes = files.reduce((s, f) => s + fs.statSync(path.join(out, f)).size, fs.statSync(path.join(out, 'index.html')).size);
-  fs.writeFileSync(path.join(out, 'files.json'), JSON.stringify({ page: 'index.html', count: files.length, bytes, files }, null, 1) + '\n');
-  const per = PUBLISH_PARTS.map(p => `${p} ${files.filter(f => f === p || f.startsWith(p + '/')).length}`).join(', ');
-  console.log(`publish: ${out}${path.sep}index.html and ${files.length} files (${(bytes / 1024).toFixed(0)} KB): ${per}; list in files.json`);
-  if (files.length > 255) console.log('publish: more than 255 files: publish the artifact in two calls to the same url (255 files per call)');
+  console.log(`preview.html and lab.html: ${pals.length} palettes; presets ${Object.values(PRESETS).join(', ')}`);
+  console.log('open it over http, e.g. node scripts/effects.mjs serve --port 5230 then /assets/effects/preview.html');
 }
 
 /* ------------------------------------------------------------------ serve */
@@ -378,7 +283,7 @@ function serve(a) {
     res.writeHead(200, { 'content-type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream', 'cache-control': 'no-store' });
     fs.createReadStream(file).pipe(res);
   });
-  server.listen(port, '127.0.0.1', () => console.log(`serving ${root} at http://localhost:${port}/  (gallery: /assets/effects/gallery.html)`));
+  server.listen(port, '127.0.0.1', () => console.log(`serving ${root} at http://localhost:${port}/  (preview: /assets/effects/preview.html)`));
 }
 
 /* ------------------------------------------------------------------ chrome (shot, perf) */
@@ -412,18 +317,18 @@ class CDP {
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 // a profile stays in the OS temp folder or the project: a relative --profile that leads out of this folder (or the folder
-// itself) goes to .taste-skill/chrome-<name>
+// itself) goes to .page-craft/chrome-<name>
 const inProject = (p, name) => {
   const abs = path.resolve(p), rel = path.relative(process.cwd(), abs);
   const out = !path.isAbsolute(p) && (rel === '..' || rel.startsWith('..' + path.sep) || path.isAbsolute(rel));
   if (rel !== '' && !out) return abs;
-  const to = path.join(process.cwd(), '.taste-skill', 'chrome-' + name);
-  console.error(`${name}: --profile ${p} ${out ? 'leads outside the project folder' : 'is the project folder itself'}; using ${to} (a profile goes in the OS temp folder or the project's .taste-skill folder)`);
+  const to = path.join(process.cwd(), '.page-craft', 'chrome-' + name);
+  console.error(`${name}: --profile ${p} ${out ? 'leads outside the project folder' : 'is the project folder itself'}; using ${to} (a profile goes in the OS temp folder or the project's .page-craft folder)`);
   return to;
 };
 async function launch(a) {
   // default Chrome profile folder: --profile, else $TASTE_SKILL_TMP/chrome/<tool>-<pid>, else a fresh folder under the system temp dir
-  const defaultProfile = () => process.env.TASTE_SKILL_TMP ? path.join(process.env.TASTE_SKILL_TMP, 'chrome', 'fx-' + process.pid) : path.join(os.tmpdir(), 'taste-skill-fx-' + process.pid);
+  const defaultProfile = () => process.env.TASTE_SKILL_TMP ? path.join(process.env.TASTE_SKILL_TMP, 'chrome', 'fx-' + process.pid) : path.join(os.tmpdir(), 'page-craft-fx-' + process.pid);
   const profile = a.profile && a.profile !== true ? inProject(a.profile, 'fx') : path.resolve(defaultProfile());
   fs.mkdirSync(profile, { recursive: true });
   const portFile = path.join(profile, 'DevToolsActivePort');
@@ -553,7 +458,7 @@ async function perf(a) {
 
 const args = parseArgs(process.argv.slice(2));
 const cmd = args._[0];
-const commands = { index: () => buildIndex(), list, pick, gallery, publish, serve, shot, perf };
+const commands = { index: () => buildIndex(), list, pick, preview: preview, serve, shot, perf };
 if (!commands[cmd]) {
   console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('*/')[0].split('/*')[1].trim());
   process.exit(cmd ? 1 : 0);

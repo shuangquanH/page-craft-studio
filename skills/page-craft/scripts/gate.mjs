@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
-  taste-skill gate.mjs - the finish gate: a build may not end while fixable FAILs remain.
+  page-craft gate.mjs - the finish gate: a build may not end while fixable FAILs remain.
 
     node <skill>/scripts/gate.mjs --start <page.html | http://localhost:5173/> [--root dist] [--kind <kind>]
          [--category "<what is sold>"] [--primary "<main action>"] [--rounds 3] [--new]
@@ -14,13 +14,13 @@
         only when the user tells the agent to stop or to ship the page as it is: closes the build with their words
         (status done, build.json renamed to build.done.json), so every later stop is allowed; GATE: DONE (...)
   --profile is the folder the checks' Chrome profiles go under: the OS temp folder (the default) or the project's
-  .taste-skill folder, never outside the project; a relative one that leads out of the current folder (../prof) is
-  replaced, with a warning, by .taste-skill/chrome-gate.
+  .page-craft folder, never outside the project; a relative one that leads out of the current folder (../prof) is
+  replaced, with a warning, by .page-craft/chrome-gate.
 
-  A build is active while .taste-skill/build.json exists in the project folder (the hook's cwd, else the current
-  folder, or one or two folders below it), or while .taste-skill/gate.json says its rounds are still open (a deleted
+  A build is active while .page-craft/build.json exists in the project folder (the hook's cwd, else the current
+  folder, or one or two folders below it), or while .page-craft/gate.json says its rounds are still open (a deleted
   build.json does not end a build). start.mjs writes the marker at a deal in a folder with no open build.
-  No build: exit 0 at once in hook mode, but once for a tasteskill page (one with a page-type meta, changed in the
+  No build: exit 0 at once in hook mode, but once for a page-craft page (one with a page-type meta, changed in the
   last day, never armed or finished) in the folder or one below: it says how to arm it. A manual run says so
   (GATE: OFF) and arms nothing.
 
@@ -44,7 +44,7 @@
   enter on load) and moment-none (the page deals no moment).
   Only a local page is checked: a file, or a URL on localhost, 127.0.0.1, [::1], *.localhost or *.test.
 
-  Waivers: a FAIL judged false is waived in .taste-skill/waivers.json, an array of
+  Waivers: a FAIL judged false is waived in .page-craft/waivers.json, an array of
   {"check": "<id>", "target": "<part of where it is>", "reason": "<12+ characters>"}. A waiver covers exactly one
   finding: a target that matches several is ignored and says so. A target is 3+ characters, or the whole of a
   short where. Each copy word, stock phrase or residue hit is its own finding (where: the word and its sentence); a
@@ -52,7 +52,7 @@
   later is never covered. kit-edited and checker-gaming cannot be waived;
   more than 5 waivers is itself a FAIL. Waivers are printed so the report can list them.
 
-  Rounds (.taste-skill/gate.json): a run whose page or waivers changed since the last round is a round, but a hook
+  Rounds (.page-craft/gate.json): a run whose page or waivers changed since the last round is a round, but a hook
   stop before the gate's first run by hand in the build is not (it lists the FAILs and blocks; that first run by
   hand counts the page's round). After a hook block, the next stop on the unchanged page is allowed once without a
   round (a question to the user: the block says "just stop again"); other stops on it block twice without a round
@@ -70,7 +70,7 @@
 
   Hook mode blocks with exit 0 and JSON on stdout: {"decision":"block","reason":...} for claude and codex,
   {"decision":"continue","reason":...} for antigravity; it allows by printing nothing. It never traps an agent:
-  - every block is counted in .taste-skill/gate-blocks.json, which --start never clears; past rounds + 4 blocks
+  - every block is counted in .page-craft/gate-blocks.json, which --start never clears; past rounds + 4 blocks
     for one build (the blocks before the first run by hand have as many of their own), or 30 in 6 hours in the
     folder, every stop is allowed;
   - no page, a framework shell, or crashed checks block once each with what to do, then allow; a crashed or
@@ -83,7 +83,7 @@
   Every hook call, an allowed one too, leaves one entry in gate.json's history: {"mode": "hook", "host", "decision":
   "allow" or "block", "reason"} (with the round's status and FAIL count when it ran the checks). With no build armed it
   goes in the newest gate.json in the folder or one or two below (a finished build's), else in the folder's own
-  .taste-skill when there is one; never in a new folder, nor in a build below that this session does not hold. An
+  .page-craft when there is one; never in a new folder, nor in a build below that this session does not hold. An
   entry alone keeps the file's time, so the 24-hour idle rule still reads the build's own last change.
 */
 import fs from 'node:fs';
@@ -142,7 +142,7 @@ function trace(decision, reason) {
   } catch { /* a trace never holds a stop */ }
 }
 // with no build armed: the newest gate.json here or one or two folders below (a finished build's), else this folder's
-// .taste-skill when it exists; a new .taste-skill folder is never made for it
+// .page-craft when it exists; a new .page-craft folder is never made for it
 function traceFile() {
   const found = [base, ...below(1), ...below(2)].map(d => path.join(dotOf(d), 'gate.json')).filter(f => fs.existsSync(f));
   found.sort((a, b) => fs.statSync(b).mtimeMs - fs.statSync(a).mtimeMs);
@@ -175,7 +175,7 @@ const writeJson = (f, v) => { fs.mkdirSync(path.dirname(f), { recursive: true })
 const slash = p => p.split(path.sep).join('/');
 
 // ---------------------------------------------------------------- the project folder
-const dotOf = d => path.join(d, '.taste-skill');
+const dotOf = d => path.join(d, '.page-craft');
 const OPEN_STATES = /^(active|fail|error)$/;
 // build.json, or a round state still open: deleting or renaming the marker mid-build does not end the build
 function activeIn(d) {
@@ -184,7 +184,7 @@ function activeIn(d) {
   return !!(s && typeof s.start === 'string' && OPEN_STATES.test(s.status || ''));
 }
 const lastTouch = d => Math.max(0, ...['build.json', 'gate.json'].map(f => { try { return fs.statSync(path.join(dotOf(d), f)).mtimeMs; } catch { return 0; } }));
-const SKIP_DIR = /^(node_modules|\.git|\.taste-skill|\.next|\.astro|\.svelte-kit|\.cache)$/;
+const SKIP_DIR = /^(node_modules|\.git|\.page-craft|\.next|\.astro|\.svelte-kit|\.cache)$/;
 function findProject() {
   if (positional && !isUrl(positional)) { const d = path.dirname(path.resolve(base, positional)); if (activeIn(d)) return { dir: d, others: 0 }; }
   if (activeIn(base)) return { dir: base, others: 0 };
@@ -206,7 +206,7 @@ function below(depth) {
   }
   return level;
 }
-// a tasteskill page (it declares its page-type) in this folder or one below, with no build armed and none finished:
+// a page-craft page (it declares its page-type) in this folder or one below, with no build armed and none finished:
 // the hook says once how to arm it, so a build that skipped --start is still checked
 function unarmedPage() {
   for (const d of [base, ...below(1)]) {
@@ -450,13 +450,13 @@ function run(script, argv, cwd, limit, dirs) {
   });
 }
 // a profile stays in the OS temp folder or the project: a relative --profile that leads out of this folder (or the folder
-// itself) goes to .taste-skill/chrome-<name>
+// itself) goes to .page-craft/chrome-<name>
 const inProject = (p, name) => {
   const abs = path.resolve(p), rel = path.relative(process.cwd(), abs);
   const out = !path.isAbsolute(p) && (rel === '..' || rel.startsWith('..' + path.sep) || path.isAbsolute(rel));
   if (rel !== '' && !out) return abs;
-  const to = path.join(process.cwd(), '.taste-skill', 'chrome-' + name);
-  console.error(`${name}: --profile ${p} ${out ? 'leads outside the project folder' : 'is the project folder itself'}; using ${to} (a profile goes in the OS temp folder or the project's .taste-skill folder)`);
+  const to = path.join(process.cwd(), '.page-craft', 'chrome-' + name);
+  console.error(`${name}: --profile ${p} ${out ? 'leads outside the project folder' : 'is the project folder itself'}; using ${to} (a profile goes in the OS temp folder or the project's .page-craft folder)`);
   return to;
 };
 const profileBase = () => path.resolve(typeof opt('profile') === 'string' ? inProject(opt('profile'), 'gate') : process.env.TASTE_SKILL_TMP ? path.join(process.env.TASTE_SKILL_TMP, 'chrome') : os.tmpdir());
@@ -552,12 +552,12 @@ function applyWaivers(fails, file) {
   const raw = fs.existsSync(file) ? readJson(file, undefined) : [];
   const out = { open: [], waived: [], waivers: [], problems: [] };
   if (raw === undefined || !Array.isArray(raw)) {
-    out.problems.push({ check: 'waivers', where: '.taste-skill/waivers.json', msg: 'waivers.json is not a JSON array', fix: 'write it as [{"check": "<id>", "target": "<part of where>", "reason": "<why it is false>"}]', hard: true });
+    out.problems.push({ check: 'waivers', where: '.page-craft/waivers.json', msg: 'waivers.json is not a JSON array', fix: 'write it as [{"check": "<id>", "target": "<part of where>", "reason": "<why it is false>"}]', hard: true });
     out.open = fails; return out;
   }
   out.waivers = raw.map(w => ({ check: String(w && w.check || ''), target: String(w && w.target || ''), reason: String(w && w.reason || '').trim() }));
   if (out.waivers.length > MAX_WAIVERS) {
-    out.problems.push({ check: 'waivers', where: '.taste-skill/waivers.json', msg: `too many waivers: fix instead (${out.waivers.length}, ${MAX_WAIVERS} at most)`, fix: `fix the findings and keep ${MAX_WAIVERS} waivers at most`, hard: true });
+    out.problems.push({ check: 'waivers', where: '.page-craft/waivers.json', msg: `too many waivers: fix instead (${out.waivers.length}, ${MAX_WAIVERS} at most)`, fix: `fix the findings and keep ${MAX_WAIVERS} waivers at most`, hard: true });
     out.open = fails; return out;
   }
   const taken = new Map();
@@ -588,14 +588,14 @@ if (!START && !proj.dir) {
     const u = input.stop_hook_active ? null : unarmedPage();
     if (!u) allow('no build is active here', true);
     // told once per folder: unarmed.json never arms a build
-    try { writeJson(path.join(dotOf(u.dir), 'unarmed.json'), { page: slash(path.relative(u.dir, u.file)), at: new Date().toISOString() }); } catch { allow('an unarmed page, but its .taste-skill cannot be written', true); }
+    try { writeJson(path.join(dotOf(u.dir), 'unarmed.json'), { page: slash(path.relative(u.dir, u.file)), at: new Date().toISOString() }); } catch { allow('an unarmed page, but its .page-craft cannot be written', true); }
     const rel = slash(path.relative(base, u.file)) || 'index.html';
-    T.file = path.join(dotOf(u.dir), 'gate.json'); trace('block', `${rel} is a tasteskill page with no build armed: told how to arm it`);
-    process.stdout.write(JSON.stringify({ decision: MODES[HOOK], reason: `tasteskill gate: ${rel} is a tasteskill page, but no build is armed, so it was never checked. Run ${GATE} --start ${rel}, then ${GATE}, and fix what it lists. If you are stopping to ask the user something, or this page is not one you are building, just stop again.` }));
+    T.file = path.join(dotOf(u.dir), 'gate.json'); trace('block', `${rel} is a page-craft page with no build armed: told how to arm it`);
+    process.stdout.write(JSON.stringify({ decision: MODES[HOOK], reason: `page-craft gate: ${rel} is a page-craft page, but no build is armed, so it was never checked. Run ${GATE} --start ${rel}, then ${GATE}, and fix what it lists. If you are stopping to ask the user something, or this page is not one you are building, just stop again.` }));
     process.exit(0);
   }
   // never arm a folder by accident: only --start (or start.mjs) begins a build
-  console.log(`gate: no build is active in ${base} (no .taste-skill/build.json); begin one with: ${GATE} --start index.html`);
+  console.log(`gate: no build is active in ${base} (no .page-craft/build.json); begin one with: ${GATE} --start index.html`);
   console.log('GATE: OFF (no build active)'); process.exit(0);
 }
 // builds in two or more folders below: this session runs them (an orchestrator), it does not build one
@@ -643,7 +643,7 @@ if (!marker || typeof marker !== 'object' || typeof marker.start !== 'string') {
   if (state && typeof state.start === 'string' && OPEN_STATES.test(state.status || '')) { marker = { ...(state.marker || {}), start: state.start }; recovered = true; }
   else {
     // a marker with no start cannot be told apart from the next build's, so its rounds could never end
-    if (HOOK) allow('.taste-skill/build.json is unreadable or has no start; stop allowed');
+    if (HOOK) allow('.page-craft/build.json is unreadable or has no start; stop allowed');
     console.log(`gate: ${markerFile} is unreadable or has no "start"; arm the build again: ${GATE} --start <page.html>`);
     console.log('GATE: ERROR (build.json unreadable)'); process.exit(2);
   }
@@ -682,7 +682,7 @@ const readLedger = () => { const l = readJson(ledgerFile, []); return Array.isAr
 function block(reason) {
   const L = readLedger(); L.push({ at: new Date().toISOString(), start: marker.start, ...(early ? { early: true } : {}) });
   if (typeof input.session_id === 'string' && !state.session) state.session = input.session_id;
-  traceEntry('block', reason.replace(/^tasteskill gate[:,]?\s*/, ''));
+  traceEntry('block', reason.replace(/^page-craft gate[:,]?\s*/, ''));
   try { writeJson(ledgerFile, L.slice(-100)); save(); } catch (e) { allow('could not record the block (' + e.message + '); stop allowed'); }
   process.stdout.write(JSON.stringify({ decision: MODES[HOOK], reason })); process.exit(0);
 }
@@ -718,7 +718,7 @@ if (setup) {
   if (HOOK) {
     if (state.setupTold) allow(setup + '; told once, stop allowed');
     state.setupTold = true;
-    block(`tasteskill gate: a build is active in ${projDir}, but ${setup}, so nothing was checked. If you are stopping to ask the user something, just stop again. Otherwise run ${HOW}, and fix what it lists.`);
+    block(`page-craft gate: a build is active in ${projDir}, but ${setup}, so nothing was checked. If you are stopping to ask the user something, just stop again. Otherwise run ${HOW}, and fix what it lists.`);
   }
   // not a crash: the armed target is wrong or not there yet; arm the right one and run the gate again
   console.log(`gate: ${setup}. Run ${HOW}.`);
@@ -742,7 +742,7 @@ const FP = fp.digest('hex').slice(0, 16) + (QUICK ? '-quick' : '');
 let waiverText = ''; try { waiverText = fs.readFileSync(waiverFile, 'utf8'); } catch { /* none */ }
 const ROUND_KEY = FP + ':' + crypto.createHash('sha1').update(waiverText).digest('hex').slice(0, 8);
 
-const errorReason = what => `tasteskill gate: the checks could not run (${what}), so the page was not fully checked. Do not rerun them: put "GATE: ERROR (${what})" and what was not checked in your report, then finish.`;
+const errorReason = what => `page-craft gate: the checks could not run (${what}), so the page was not fully checked. Do not rerun them: put "GATE: ERROR (${what})" and what was not checked in your report, then finish.`;
 // the whole run has a budget: past it, our children die; the first time the agent is told to report it
 const guard = setTimeout(() => {
   for (const c of children) killTree(c);
@@ -853,7 +853,7 @@ if (!already) {
   else if (!early) state.round = (state.round || 0) + 1;
 }
 const k = state.round || 1, last = already || (state.round || 0) >= MAX;
-const top = open.slice(0, TOP).map(f => '- ' + line(f)).join('\n') + (n > TOP ? `\n(${n - TOP} more in ${slash(path.relative(base, stateFile)) || stateFile}; crops in .taste-skill/gate/consistency)` : '');
+const top = open.slice(0, TOP).map(f => '- ' + line(f)).join('\n') + (n > TOP ? `\n(${n - TOP} more in ${slash(path.relative(base, stateFile)) || stateFile}; crops in .page-craft/gate/consistency)` : '');
 const notChecked = crashed ? ` (not checked: ${found.crashed.join('; ')})` : '';
 
 if (last && !idle) {
@@ -863,7 +863,7 @@ if (last && !idle) {
   try { fs.renameSync(markerFile, path.join(dot, 'build.done.json')); } catch { try { fs.copyFileSync(markerFile, path.join(dot, 'build.done.json')); fs.rmSync(markerFile, { force: true }); } catch { /* gate.json's status ends it */ } }
   if (HOOK) {
     if (told) allow('rounds used up, told before', true);
-    block([`tasteskill gate: rounds used up (${MAX} of ${MAX}), ${n} FAIL${n > 1 ? 's' : ''} open${notChecked}:`, top, waivedText(), 'Rounds used up: stop fixing. Put "GATE: OPEN" and these open FAILs in your report (with any waivers and their reasons), then finish.'].filter(Boolean).join('\n'));
+    block([`page-craft gate: rounds used up (${MAX} of ${MAX}), ${n} FAIL${n > 1 ? 's' : ''} open${notChecked}:`, top, waivedText(), 'Rounds used up: stop fixing. Put "GATE: OPEN" and these open FAILs in your report (with any waivers and their reasons), then finish.'].filter(Boolean).join('\n'));
   }
   printAll(`gate: rounds used up; ${n} FAIL open${reused ? ' (page unchanged since the last run)' : ''}`);
   print('Stop fixing: put these open FAILs and the waivers in your report, then finish.');
@@ -876,10 +876,10 @@ if (HOOK) {
   const fails = `${n} FAIL${n > 1 ? 's' : ''} remain${notChecked}`;
   const left = IDLE - (state.idle || 0);
   const head = early
-    ? `tasteskill gate: ${idle ? 'nothing changed, and ' : ''}${fails} (not a round: the gate has not been run by hand in this build yet):`
+    ? `page-craft gate: ${idle ? 'nothing changed, and ' : ''}${fails} (not a round: the gate has not been run by hand in this build yet):`
     : idle
-      ? `tasteskill gate: nothing changed since round ${k} of ${MAX}, and ${fails}. Finishing again without a fix is ${left ? `blocked ${left} more time${left === 1 ? '' : 's'}, then ` : ''}counted as a round:`
-      : `tasteskill gate, round ${k} of ${MAX}: ${fails}:`;
+      ? `page-craft gate: nothing changed since round ${k} of ${MAX}, and ${fails}. Finishing again without a fix is ${left ? `blocked ${left} more time${left === 1 ? '' : 's'}, then ` : ''}counted as a round:`
+      : `page-craft gate, round ${k} of ${MAX}: ${fails}:`;
   const next = early ? `Fix them; when the page is finished, run ${GATE} by hand (that run is round 1 of ${MAX}).` : `Fix them, then finish again; round ${k} of ${MAX}.`;
   // true only while this page's one free stop is unused: the next stop on it is then allowed without a round
   const ask = state.idleFree ? '' : 'If you are stopping to ask the user something, just stop again: that one stop is allowed and costs no round.';

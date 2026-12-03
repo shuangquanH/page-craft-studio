@@ -1,7 +1,7 @@
 /* voice: a call card around the assistant's orb, with captions that light up as it speaks and a
    waveform that moves while it does. The orb follows the fragment's surface:
    - on a dark surface a live light orb (orb-sphere from ../effects: a pale nebula with specks of
-     light, x.ai's voice orb), mounted by fragment.js;
+     light, a modern product site's voice orb), mounted by fragment.js;
    - on a light surface a still pearl drawn in CSS (no WebGL): a pale sphere of the ink and surface
      with clouds of the accent and the ink turning slowly inside and a few specks of light; the ring opens while it speaks. Never a dark glass ball.
    The call's one accent touch is the thin ring round the orb, which opens out while it speaks. */

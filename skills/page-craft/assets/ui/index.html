@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-<script>window.__tpGlMax = 16;   /* a gallery shows many live effects at once; a page of a site keeps the default 4 (fx.js) */</script>
+<script>window.__tpGlMax = 16;   /* a preview shows many live effects at once; a page of a site keeps the default 4 (fx.js) */</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UI fragment kit</title>
-<meta name="description" content="Nineteen pieces of real product UI from the taste-skill kit, each on an effect ground in a feature card.">
+<meta name="description" content="Nineteen pieces of real product UI from the page-craft kit, each on an effect ground in a feature card.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -52,7 +52,7 @@
   const index = await fetch('index.json').then(r => r.json());
   // where each one sits, as its meta.json says: anchored at a corner or rising from the bottom and cut by
   // the panel's edge, or whole with 24px or more of ground round it; a fade only where an edge cuts it.
-  // Only the compact slider sits in the calm middle (Figma's Texture tile); the cursor dialog is shown
+  // Only the compact slider sits in the calm middle (a professional design site's Texture tile); the cursor dialog is shown
   // where it belongs, over the lower-right edge of a window. [class, fade, style, opts]
   const PLACE = {
     window: ['at-corner', 'stage--fade-br', '--ay:56px'],

@@ -39,5 +39,5 @@
     "renderScale": "up to 2 canvas px per CSS px, never over 1.5 MP (a 644 x 805 tile at DPR 2 renders at 1.7)",
     "contexts": 1
   },
-  "for": "In the kit's gallery only, never on a page (references/effects-objects.md): no page prints, dithers or grades a photograph."
+  "for": "In the kit's preview only, never on a page (references/effects-objects.md): no page prints, dithers or grades a photograph."
 }

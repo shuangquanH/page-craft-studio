@@ -120,7 +120,7 @@
       "weight": 2,
       "animated": false,
       "mood": "tactile, a tinted field with a fine film grain, a light corner and two neighbouring hues",
-      "where": "a split with text on the left and one UI card on the right (the Figma tile); a feature on a field",
+      "where": "a split with text on the left and one UI card on the right (the a professional design site tile); a feature on a field",
       "roles": [
         "body",
         "band"
@@ -345,7 +345,7 @@
       "kind": "soft",
       "weight": 1,
       "animated": false,
-      "mood": "open, rings that rise from below like x.ai's footer",
+      "mood": "open, rings that rise from below like a modern product site's footer",
       "where": "the closing call to action, or the section above the footer: a heading and a button over rings",
       "roles": [
         "close",
@@ -453,7 +453,7 @@
       "kind": "hard",
       "weight": 3,
       "animated": false,
-      "mood": "rich, a grainy gradient in one family of colour (a peach beside sand, a cyan beside sky) with a light sweep: Figma's sand tile",
+      "mood": "rich, a grainy gradient in one family of colour (a peach beside sand, a cyan beside sky) with a light sweep: a professional design site's sand tile",
       "where": "a centred heading over one or two UI cards; best as a rounded inset panel (bg-inset)",
       "roles": [
         "band",
@@ -523,7 +523,7 @@
       "kind": "panel",
       "weight": 2,
       "animated": false,
-      "mood": "vivid, the accent as a grainy mesh that one card floats on: Figma's colour tiles",
+      "mood": "vivid, the accent as a grainy mesh that one card floats on: a professional design site's colour tiles",
       "where": "the panel behind the one UI card or window beside a section's text (it is a panel, not a section: <div class=\"bg-stage\"><div class=\"mini\">). Never behind a heading: every word on it is on a card. On a strong-colour page (data-tint away) it takes the accent's hue, on a grey accent (data-lowchroma) the lit ground's colour. --stage-w is the card's width",
       "roles": [
         "body",
@@ -699,7 +699,7 @@
       "kind": "hard",
       "weight": 2,
       "animated": false,
-      "mood": "quiet and dark, near-black with a cool pool at the top, a lit lip and grain like x.ai",
+      "mood": "quiet and dark, near-black with a cool pool at the top, a lit lip and grain like a modern product site",
       "where": "a feature section with two or three UI cards (chat, code, voice): the dark ground UI reads best on",
       "roles": [
         "band",

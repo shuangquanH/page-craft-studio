@@ -76,7 +76,7 @@ those sections only, and its workshop bench and whole bikes come from a live sea
 
 `photos.mjs search` asks Wikimedia Commons for photographs (JPEG, 1600 px wide or more; CC0, CC BY, CC BY-SA or public
 domain; files named as paintings, drawings, maps, logos or posters left out; one file of a series) and keeps the
-results in `.taste-skill/found.json` under `--out`, so `fetch` and `credits` take their ids (`f` and a number) like
+results in `.page-craft/found.json` under `--out`, so `fetch` and `credits` take their ids (`f` and a number) like
 library ids. With `--trade` and no words it runs the trade's own search words:
 
 | Trade | search words |
@@ -109,11 +109,11 @@ place; nothing on the page says so; its credit goes in the one footer line like 
 node <skill>/scripts/photos.mjs list                       # trades: detail frames dealt by default, land, can lead
 node <skill>/scripts/photos.mjs list --places              # the place names the library knows, for --place
 node <skill>/scripts/photos.mjs pick --trade bakery --sections oven,dough,bread --pictures 14 \
-     --history .taste-skill/history.json
+     --history .page-craft/history.json
 node <skill>/scripts/photos.mjs pick --trade cafe --sections hero,bar,bar,coffee,coffee,beans,beans,hands --draft-lead --pictures 12 \
-     --history .taste-skill/history.json                                                     # no client photographs
+     --history .page-craft/history.json                                                     # no client photographs
 node <skill>/scripts/photos.mjs pick --trade guesthouse --sections hero,rooms,rooms --pictures 12 \
-     --draft-lead --own-land --place "Lofoten, Norway" --history .taste-skill/history.json   # a draft only
+     --draft-lead --own-land --place "Lofoten, Norway" --history .page-craft/history.json   # a draft only
 node <skill>/scripts/photos.mjs search --trade "yoga studio" --out .                       # what the library lacks: stand-ins
 node <skill>/scripts/photos.mjs search "cargo bicycle" --count 8 --out .                   # a product without photographs
 node <skill>/scripts/photos.mjs fetch <ids> [--hero <lead id>] --out . [--big id] [--lqip]   # run from the project root

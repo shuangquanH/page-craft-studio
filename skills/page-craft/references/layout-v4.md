@@ -9,7 +9,7 @@ section box, the grid and the hero frame; `assets/layout/` holds the heroes (`la
 
 ## 1. What the good sites do
 
-- figma.com and x.ai (the reference recording): the hero fills the first screen and nothing of the next
+- well-known professional product sites (the reference recording): the hero fills the first screen and nothing of the next
   section shows at load; sections hold 0.45 to 1.25 screens of content with about a quarter screen
   between them. Both still show a neighbour in a shot of one section: the look the house asks us to go
   past.
@@ -141,7 +141,7 @@ Dealt by kind and by the material the brief really has, never by taste, never th
 pages; a place never deals (the place hero below):
 
 ```bash
-node <skill>/assets/layout/deal.mjs --type software|product|place|service [--kind gaming|tech] --has photo,ui,film,object,setting --history .taste-skill/layout-history.json
+node <skill>/assets/layout/deal.mjs --type software|product|place|service [--kind gaming|tech] --has photo,ui,film,object,setting --history .page-craft/layout-history.json
 ```
 
 `--type` is the page type (`SKILL.md` section 1: a game is `software`, hardware `product`). A game

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
-  taste-skill copy-lint.mjs - counts the countable tells of model-written website copy. Node 22, no packages.
+  page-craft copy-lint.mjs - counts the countable tells of model-written website copy. Node 22, no packages.
   The rules it counts are in references/copy-tells.md.
 
     node <skill>/scripts/copy-lint.mjs <page.html | folder | .md | .txt> [more files] [--kind <kind>] [--json] [--year 2026]

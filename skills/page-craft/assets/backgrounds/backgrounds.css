@@ -1,5 +1,5 @@
 /*
-  taste-skill backgrounds.css - 16 section and page grounds, drawn in CSS (no WebGL, no images except the
+  page-craft backgrounds.css - 16 section and page grounds, drawn in CSS (no WebGL, no images except the
   photograph ground's own). Link after system.css and assets/ui/cards.css. Rules: references/backgrounds.md.
 
   A ground is one class on a <section> (or on <body> / a wrapper for the two page grounds, or on a panel for
@@ -47,7 +47,7 @@
   --g-hue-2: var(--ground-bg, #d9ccb7);
   /* ...as a tint: its lightness held to the same band as --g-hue, so the contrast headroom (--g-k) counts for it too.
      The soft grounds take it as their SECOND hue (not the accent's 30-degree neighbour), so a blue page is not blue
-     throughout: a blue wash with a sand light in the corner, as on Figma's colour fields */
+     throughout: a blue wash with a sand light in the corner, as on a professional design site's colour fields */
   --g-hue-t: oklch(from var(--g-hue-2) clamp(var(--g-L-lo), l, var(--g-L-hi)) c h);
   /* the accent's own hue with the same guard: the stage uses it on a strong-colour page (data-tint="away"),
      where --g-hue is the page's own colour and a stage in it would be a muddy tan on the same colour */
@@ -161,7 +161,7 @@ html[data-tint="away"] { --g-hue-src: color-mix(in oklab, var(--p-bg) 58%, var(-
 }
 
 /* .bg-inset: a hard ground as a rounded panel on the page's grid, its left and right edges on the container's
-   (Figma's colour panels, x.ai's video card). Add it next to the ground class: class="section bg-field bg-inset".
+   (a professional design site's colour panels, a modern product site's video card). Add it next to the ground class: class="section bg-field bg-inset".
    On a dark page a band or a field is always inset (a pale full-bleed slab is the brightest thing on a dark page and
    harsh at a phone's width); .bg-bleed opts out. */
 .bg-inset, html[data-mode="dark"] :is(.bg-band, .bg-field):not(.bg-bleed) { width: min(calc(100% - 2 * var(--pad)), var(--container)); margin-inline: auto; margin-block: var(--s-5); border-radius: var(--r-lg); }
@@ -312,7 +312,7 @@ main > section.section.bg-horizon:last-of-type { padding-bottom: calc(var(--sect
   -webkit-mask-composite: source-in; mask-composite: intersect;
 }
 
-/* ---------------------------------------------------------------- 9 arcs: rings that rise from below, x.ai's footer */
+/* ---------------------------------------------------------------- 9 arcs: rings that rise from below, a modern product site's footer */
 /* the rings need room under the words: a minimum height (the words centred), not more padding, so the gaps stay the page's */
 .section.bg-arcs { min-height: clamp(420px, 36vw, 540px); display: grid; align-content: center; }
 .bg-arcs::before {
@@ -338,7 +338,7 @@ main > section.section.bg-horizon:last-of-type { padding-bottom: calc(var(--sect
 }
 
 /* .bg-tint, with .bg-band or .bg-field: the second tone is a pale tint of the accent's own colour (a mint for a teal accent,
-   an azure for a blue one, Figma's flat mint panel) instead of the lit ground, so the band is coloured on a sand page too */
+   an azure for a blue one, a professional design site's flat mint panel) instead of the lit ground, so the band is coloured on a sand page too */
 .bg-tint {
   --tone: oklch(from var(--g-hue) 0.93 clamp(0.035, c * 0.32, 0.075) h);
   --tone-ink: color-mix(in oklab, var(--g-light-ink) 58%, black);
@@ -358,7 +358,7 @@ html[data-mode="dark"] .bg-tint {
   --g-hi: color-mix(in oklab, var(--tone) 88%, white);   /* the light corner of the band and the field stays deep, under light words */
 }
 
-/* ---------------------------------------------------------------- 11 field: a grainy gradient in the lit tone, Figma's panel */
+/* ---------------------------------------------------------------- 11 field: a grainy gradient in the lit tone, a professional design site's panel */
 .bg-field {
   background-image:
     var(--g-noise-soft),
@@ -370,7 +370,7 @@ html[data-mode="dark"] .bg-tint {
   background-blend-mode: soft-light, normal, normal, normal, normal, normal;
 }
 
-/* ---------------------------------------------------------------- 12 stage: a vivid panel for a visual, Figma's tiles */
+/* ---------------------------------------------------------------- 12 stage: a vivid panel for a visual, a professional design site's tiles */
 /* a rounded panel (not a section) behind one card or window: the accent's colour as a mesh with a light corner and a
    deep one, and grain. It has NO text of its own: every word sits on a card on it (that is what lets it be vivid).
      <div class="bg-stage"><div class="mini">...</div></div>
@@ -444,7 +444,7 @@ html[data-lowchroma] .bg-stage { --st-src: oklch(from var(--ground-accent) l c h
 
 /* ---------------------------------------------------------------- 14 horizon: a dark band with a lit horizon */
 /* a dome of the page's dark tone rising from the bottom edge, its rim a thin line of light that is brightest at the
-   top and fades to both sides, with the glow above it (the planet's edge in x.ai's dark pages) */
+   top and fades to both sides, with the glow above it (the planet's edge in a modern product site's dark pages) */
 .section.bg-horizon:not(.section--flush-top, .section--rule) { padding-bottom: calc(var(--section-band) * 1.25 + 150px); }   /* (0,3,0), after the spacing block: keeps the dome's room, hero or not */
 .bg-horizon::before {
   content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 640px; pointer-events: none;
@@ -465,7 +465,7 @@ html[data-lowchroma] .bg-stage { --st-src: oklch(from var(--ground-accent) l c h
           mask-image: linear-gradient(90deg, transparent 5%, #000 36%, #000 64%, transparent 95%);
 }
 
-/* ---------------------------------------------------------------- 15 deep: near-black with a spotlight and grain, x.ai's dark */
+/* ---------------------------------------------------------------- 15 deep: near-black with a spotlight and grain, a modern product site's dark */
 .bg-deep {
   --bg: color-mix(in oklab, var(--g-dark-bg) 70%, black);
   background-image:
@@ -476,7 +476,7 @@ html[data-lowchroma] .bg-stage { --st-src: oklch(from var(--ground-accent) l c h
     var(--g-noise-scr);
   background-blend-mode: normal, normal, normal, normal, screen;
 }
-/* a hairline of light along the top edge, brightest in the middle (a lit lip, as on x.ai's cards) */
+/* a hairline of light along the top edge, brightest in the middle (a lit lip, as on a modern product site's cards) */
 .bg-deep::before {
   content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: 1px; pointer-events: none;
   background: linear-gradient(90deg, transparent 6%, color-mix(in oklab, var(--ink) calc(28% * var(--g-kd)), transparent) 50%, transparent 94%);

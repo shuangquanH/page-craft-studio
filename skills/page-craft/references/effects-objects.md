@@ -46,7 +46,7 @@ Thirteen objects in three families and one builder; each family's README is the 
 - **Software, AI, games with art**: a print object as a print on the card it is about (a globe for
   regions); a game's own world object for `fixed-hero-object` (`scenes.md`).
 - **Photo prints and the photo scenes** print a photograph, and no page prints, dithers or grades a
-  photograph (`photos.md`, `effects-usage.md`): they stay in the kit's gallery, never on a page.
+  photograph (`photos.md`, `effects-usage.md`): they stay in the kit's preview, never on a page.
   `product-turntable` (a generic form, no photograph) is a technical product's object only when the
   form is its own.
 
@@ -58,7 +58,7 @@ Thirteen objects in three families and one builder; each family's README is the 
 <script type="module" src="assets/objects/_print-core/auto.js"></script>
 ```
 
-(The kit's photo scenes mount the same way with `data-scene` and `_scenes/auto.js`, for the gallery
+(The kit's photo scenes mount the same way with `data-scene` and `_scenes/auto.js`, for the preview
 only; `data-scene` here is not a big scene, which is `data-big-scene`, `scenes.md`.)
 
 - **Script**: `obj.mount(el, opts)` from `<id>/object.js`. Print objects take `{ place, params,

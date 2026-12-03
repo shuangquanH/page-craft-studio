@@ -1,0 +1,102 @@
+{
+  "name": "page-craft-studio",
+  "expertType": "team",
+  "version": "1.0.0",
+  "description": "A five-role team that turns a web idea into a polished, responsive page with intentional visual design, motion and a full quality audit.",
+  "author": {
+    "name": "shuangquanH",
+    "email": "shuangquanH@users.noreply.github.com"
+  },
+  "agents": [
+    "./agents/page-craft-studio-team-lead.md",
+    "./agents/web-design-strategist.md",
+    "./agents/page-craft-builder.md",
+    "./agents/motion-interaction-polisher.md",
+    "./agents/page-quality-auditor.md"
+  ],
+  "agentName": "page-craft-studio-team-lead",
+  "teamInfo": {
+    "leadAgent": "page-craft-studio-team-lead",
+    "memberAgents": [
+      "web-design-strategist",
+      "page-craft-builder",
+      "motion-interaction-polisher",
+      "page-quality-auditor"
+    ]
+  },
+  "displayName": {
+    "en": "Page Craft Studio",
+    "zh": "页面工坊"
+  },
+  "profession": {
+    "en": "Page Craft Studio",
+    "zh": "页面工坊"
+  },
+  "displayDescription": {
+    "en": "Turns a web idea into a polished, responsive page with intentional visual design, motion and a full quality audit.",
+    "zh": "把网页需求变成高质量页面：先定信息架构与视觉风格，再实现响应式布局与动效交互，最后审计审美与代码品质"
+  },
+  "avatar": "avatars/team.png",
+  "categoryId": "01-ProductDesign",
+  "defaultInitPrompt": {
+    "en": "I want a high-quality web page. Help me clarify the requirements and design and build it.",
+    "zh": "我想做一个高质量的网页，帮我理清需求并设计、实现出来"
+  },
+  "plugin": "page-craft-studio",
+  "tags": [
+    { "en": "Web Design", "zh": "网页设计" },
+    { "en": "Frontend Aesthetics", "zh": "前端审美" },
+    { "en": "Responsive Pages", "zh": "响应式页面" }
+  ],
+  "quickPrompts": [
+    {
+      "en": "I want a high-quality web page. Help me clarify the requirements and design and build it.",
+      "zh": "我想做一个高质量的网页，帮我理清需求并设计、实现出来"
+    },
+    {
+      "en": "Audit this page's visual design, responsiveness and code quality, then fix what the report finds.",
+      "zh": "帮我审计这张页面的视觉、响应式与代码质量，并按报告修复问题"
+    },
+    {
+      "en": "Polish this page's motion and micro-interactions while keeping it accessible.",
+      "zh": "帮我打磨这张页面的动效与微交互，并保持可访问性"
+    }
+  ],
+  "members": [
+    {
+      "id": "page-craft-studio-team-lead",
+      "name": { "en": "Studio Lead", "zh": "工坊主理人" },
+      "profession": { "en": "Page Production Orchestrator", "zh": "页面生产总控" },
+      "avatar": "avatars/team-lead.png",
+      "role": "lead"
+    },
+    {
+      "id": "web-design-strategist",
+      "name": { "en": "Design Strategist", "zh": "视觉策略师" },
+      "profession": { "en": "Information Architecture & Visual Style Designer", "zh": "信息架构与视觉风格设计师" },
+      "avatar": "avatars/web-design-strategist.png",
+      "role": "member"
+    },
+    {
+      "id": "page-craft-builder",
+      "name": { "en": "Page Craft Builder", "zh": "页面构建师" },
+      "profession": { "en": "Frontend Page Engineer", "zh": "前端页面工程师" },
+      "avatar": "avatars/page-craft-builder.png",
+      "role": "member"
+    },
+    {
+      "id": "motion-interaction-polisher",
+      "name": { "en": "Motion & Interaction Polisher", "zh": "动效交互打磨师" },
+      "profession": { "en": "Interaction & Responsive Motion Engineer", "zh": "交互与响应式动效工程师" },
+      "avatar": "avatars/motion-interaction-polisher.png",
+      "role": "member"
+    },
+    {
+      "id": "page-quality-auditor",
+      "name": { "en": "Page Quality Auditor", "zh": "页面质量审计师" },
+      "profession": { "en": "Web Quality Assurance Specialist", "zh": "网页质量审计师" },
+      "avatar": "avatars/page-quality-auditor.png",
+      "role": "member"
+    }
+  ]
+}

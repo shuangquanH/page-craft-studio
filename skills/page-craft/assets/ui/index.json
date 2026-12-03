@@ -175,7 +175,7 @@
   {
    "name": "slider",
    "title": "Property panel",
-   "shows": "A design tool's property card: an icon, a name, two sliders with values and a three-way switch. The first thumb glides between values; with opts.drive it also changes the effect ground it sits on (Figma's Texture tile).",
+   "shows": "A design tool's property card: an icon, a name, two sliders with values and a three-way switch. The first thumb glides between values; with opts.drive it also changes the effect ground it sits on (a professional design site's Texture tile).",
    "useFor": [
     "design tools",
     "customisation",

@@ -55,12 +55,12 @@ ground's mood, roles, pairs, avoids and sections.
   edges, clear behind the heading; `dots` dots in the margins; `arcs` rings rising, for the close;
   `liquid` a slow mesh of colour ellipses, the only ground that moves.
 - **Hard:** `grain` tint with film grain; `dusk` one tone melting into the page; `band` the lit
-  ground's second tone; `field` a grainy gradient (Figma's sand tile); `photo` a photograph layer;
-  `horizon` a dark band with a lit rim; `deep` near-black with a cool pool (x.ai's).
+  ground's second tone; `field` a grainy gradient (a professional design site's sand tile); `photo` a photograph layer;
+  `horizon` a dark band with a lit rim; `deep` near-black with a cool pool (a modern product site's).
 - **Deal:**
 
   ```bash
-  node <skill>/assets/backgrounds/pick.mjs --type software --sections <the plan's ids> --mode light|dark --history .taste-skill/bg-history.json
+  node <skill>/assets/backgrounds/pick.mjs --type software --sections <the plan's ids> --mode light|dark --history .page-craft/bg-history.json
   ```
 
   Hardware runs it as `--type product --kind tech`; with an effect or scene already dealt, add

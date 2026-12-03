@@ -23,8 +23,8 @@ node <skill>/scripts/gate.mjs --start index.html --kind <kind> --category "<what
 
 ## What it does
 
-- **A build is active** while `.taste-skill/build.json` exists in the project folder (or one or two
-  folders below), or while `.taste-skill/gate.json` says its rounds are still open: deleting the marker
+- **A build is active** while `.page-craft/build.json` exists in the project folder (or one or two
+  folders below), or while `.page-craft/gate.json` says its rounds are still open: deleting the marker
   does not end a build. A `start.mjs deal` in a folder one or two below an open build joins that build
   instead of arming a second one.
 - **The page:** the one named, else the marker's page or URL, else `index.html`, else the only `.html`
@@ -66,7 +66,7 @@ node <skill>/scripts/gate.mjs --start index.html --kind <kind> --category "<what
 - **WARNs never block,** but for two house rules the checker only WARNs and the gate holds as FAILs:
   `hero-enter` (the hero has no `data-enter`, or the head line that sets `html.m-enter` is missing) and
   `moment-none` (the page deals no moment). The first few WARNs are listed.
-- **Waivers.** A FAIL you judge false goes in `.taste-skill/waivers.json`:
+- **Waivers.** A FAIL you judge false goes in `.page-craft/waivers.json`:
 
   ```json
   [{ "check": "one-section", "target": "section#visit", "reason": "the hours list is one screen at 390; the check counts the phone bar" }]
@@ -81,7 +81,7 @@ node <skill>/scripts/gate.mjs --start index.html --kind <kind> --category "<what
   is waived hit by hit with the brief as the reason. A waived
   FAIL is printed as WAIVED: it goes in the report. kit-edited and checker-gaming cannot be waived. More
   than 5 waivers is itself a FAIL: "too many waivers: fix instead".
-- **Rounds** (`.taste-skill/gate.json`). A run whose page or waivers changed since the last round is a
+- **Rounds** (`.page-craft/gate.json`). A run whose page or waivers changed since the last round is a
   round; a manual rerun of an unchanged page is not. A hook stop before the gate's first run by hand in
   the build is no round either: it lists the FAILs and blocks (its blocks are counted apart), and the
   first run by hand counts that page's round, so a question to the user mid-build costs nothing. After
@@ -96,7 +96,7 @@ node <skill>/scripts/gate.mjs --start index.html --kind <kind> --category "<what
   `done` in `gate.json`, `build.json` renamed to `build.done.json`, every later finish allowed. Its
   last line is `GATE: DONE (...)`; put it, their words and the open FAILs in the report. Never for
   your own call that the page is good enough: that is what the rounds are for.
-- **It never traps an agent.** Every block is counted in `.taste-skill/gate-blocks.json`, which `--start`
+- **It never traps an agent.** Every block is counted in `.page-craft/gate-blocks.json`, which `--start`
   never clears; past the rounds plus 4 blocks for one build (the blocks before the first run by hand
   have that many of their own), or 30 in 6 hours in the folder, every finish is allowed. No page, a framework shell, or checks that crashed or ran past 9.5 minutes block once with
   what to do, then allow. A crashed or timed-out run is stored for its page: a later finish on the
@@ -129,76 +129,4 @@ framework's source shell, a page that is not local): arm what a browser can open
 run it again. ERROR (the checks themselves could not run) or OFF (no build armed here): put the line in
 the report and finish; do not rerun. Above the line: every open FAIL with where it is and the fix, every
 waiver, the first WARNs. `--quick` (the checker at 1440 and 390, the layout check at 1440) is never a round. The crops are in
-`.taste-skill/gate/consistency`.
-
-## As a hook
-
-In Claude Code the skill's own frontmatter adds the gate as a Stop hook once the skill is invoked. The
-command is one POSIX `sh` line (Git Bash on Windows, `sh` on macOS and Linux) that runs the first
-`gate.mjs` it finds, in this order: `$CLAUDE_SKILL_DIR/scripts/`, `$CLAUDE_PLUGIN_ROOT/scripts/` and
-`$CLAUDE_PLUGIN_ROOT/skills/taste-skill/scripts/` (a plugin install), each only when the variable is
-set; then the install folders by name, `$CLAUDE_PROJECT_DIR/.claude/skills/design-taste-frontend/`,
-`$CLAUDE_PROJECT_DIR/.agents/skills/design-taste-frontend/`, `~/.claude/skills/design-taste-frontend/`
-and `~/.agents/skills/design-taste-frontend/` (`npx skills`, `install.sh`). When it finds none, the stop
-is allowed with no hook error; when the folder has a `.taste-skill` it writes
-`.taste-skill/gate-hook-missing.txt` (the time and the variables it read), and when a build is armed
-there or one folder below it prints `tasteskill gate: gate.mjs not found (CLAUDE_PLUGIN_ROOT=...)` on
-stderr, so a hook that never reached the gate shows in the transcript. A skill installed under another
-folder name, other apps, or a Claude Code without skill hooks take one of these. Each runs in every
-session of the project and finds a build in its folder or one or two below. Where none is active it
-exits at once, but once for a tasteskill page (a `page-type` meta) changed in the last day in the
-folder or one below that was never armed: it says how to arm it (`.taste-skill/unarmed.json` records
-that it told). It holds only the first session it blocks, lets an orchestrator
-whose builds sit in two or more folders below stop, and ignores a build idle for 24 hours. Replace
-`/path/to/skill` with the skill's folder.
-
-**Claude Code**, `.claude/settings.json` (blocks with JSON on stdout):
-
-```json
-{
-  "hooks": {
-    "Stop": [
-      { "hooks": [ { "type": "command", "command": "node \"/path/to/skill/scripts/gate.mjs\" --hook claude", "timeout": 600 } ] }
-    ]
-  }
-}
-```
-
-**Codex**, `.codex/hooks.json` (the same output as Claude Code: `{"decision":"block","reason":...}`):
-
-```json
-{
-  "hooks": {
-    "Stop": [
-      { "hooks": [ { "type": "command", "command": "node \"/path/to/skill/scripts/gate.mjs\" --hook codex", "timeout": 600 } ] }
-    ]
-  }
-}
-```
-
-**Antigravity**, `.agents/hooks.json` (it answers `{"decision":"continue","reason":...}` to keep the agent working):
-
-```json
-{
-  "hooks": {
-    "Stop": [
-      { "hooks": [ { "type": "command", "command": "node \"/path/to/skill/scripts/gate.mjs\" --hook antigravity", "timeout": 600 } ] }
-    ]
-  }
-}
-```
-
-In every mode the gate allows a stop by printing nothing and exiting 0. It reads the hook's JSON on stdin
-(2 seconds at most) for `cwd` and `session_id`; `stop_hook_active` does not end the rounds early, the round
-count in `gate.json` does.
-
-Every hook call leaves one entry in `gate.json`'s `history`, an allowed stop too: `"mode": "hook"`, the
-`host`, `"decision": "allow"` or `"block"` and a short `reason` (a run of the checks adds its status, FAIL
-count and round). After a PASS or with the rounds used up it goes in that build's `gate.json`; with no
-build armed, in the newest `gate.json` in the folder or one or two below, else in the folder's own
-`.taste-skill` when there is one. It never makes a new `.taste-skill` folder, and never writes into a build
-below that an orchestrating session does not hold. An entry alone keeps the file's time, so it never
-makes an idle build look active.
-
-A hook added by a skill belongs to the main session: a subagent that loads the skill is not held, and its
-parent is held instead. Run the manual gate inside a subagent.
+`.page-craft/gate/consistency`.

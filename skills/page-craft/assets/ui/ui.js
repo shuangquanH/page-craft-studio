@@ -1,5 +1,5 @@
 /*
-  ui.js - the taste-skill UI fragment kit. One ES module, no dependencies.
+  ui.js - the page-craft UI fragment kit. One ES module, no dependencies.
 
   A fragment is a folder next to this file: <name>/fragment.html, fragment.css, meta.json and,
   when it moves, fragment.js (export default function (root, opts) -> { destroy() }).
@@ -127,7 +127,7 @@ export async function start(root, opts) {
   The motion plan, as system.js deals it: once the page marks a loop (data-ui-loop), every fragment
   that is not that loop or inside one is held still; on a phone (under 640px), on kind other
   (<meta name="site-kind" content="other">) and on a place nothing runs by itself, voice included.
-  A page with no data-ui-loop anywhere leaves every fragment to loop (a gallery of the kit).
+  A page with no data-ui-loop anywhere leaves every fragment to loop (a preview of the kit).
 */
 const LOOPS = '[data-ui-loop], [data-ui-cycles]';
 export function plan(root = document) {

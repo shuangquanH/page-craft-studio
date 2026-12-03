@@ -1,5 +1,5 @@
 /*
-  taste-skill diagram.js - node-and-line visuals for a card panel or a section (references/diagrams.md).
+  page-craft diagram.js - node-and-line visuals for a card panel or a section (references/diagrams.md).
   One ES module, no dependencies. diagram.css draws it from the palette tokens around it
   (--ink, --muted, --accent, --accent-ink, --card or --bg; --frag for the node fill if set).
 

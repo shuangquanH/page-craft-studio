@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-<script>window.__tpGlMax = 16;   /* a gallery shows many live effects at once; a page of a site keeps the default 4 (fx.js) */</script>
+<script>window.__tpGlMax = 16;   /* a preview shows many live effects at once; a page of a site keeps the default 4 (fx.js) */</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Feature cards</title>
-<meta name="description" content="Nine feature-card layouts from the taste-skill kit: effect grounds drawn in code with real product UI on top, in light and dark.">
+<meta name="description" content="Nine feature-card layouts from the page-craft kit: effect grounds drawn in code with real product UI on top, in light and dark.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -35,7 +35,7 @@
 
   /* every effect ground reads these (the panel's own hue in --hue). A ground that holds UI also takes a
      lit data-fx-palette of its own, the same on both themes: on the dark page it is the bright picture
-     behind the dark UI (x.ai), on the light page a clear step darker than the white UI */
+     behind the dark UI (a modern product site), on the light page a clear step darker than the white UI */
   .panel, .panel__screen, .fxg {
     --fx-bg: var(--g-bg); --fx-surface: var(--g-surface); --fx-ink: var(--ink); --fx-muted: var(--muted);
     --fx-accent: var(--hue, var(--sky)); --fx-accent-ink: var(--accent-ink); --calm: var(--g-bg);
@@ -74,7 +74,7 @@
   .g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .g2 .panel { --p-h: 336px; }
 
-  /* stat cards (Figma's "64%"): a title, one big number and a caption, no picture under it; both numbers share
+  /* stat cards (a professional design site's "64%"): a title, one big number and a caption, no picture under it; both numbers share
      one size and one box (cards.css), so the captions start level. The 68% is filled with a still grain */
   .card--stat { --knock-size: clamp(96px, 7vw + 24px, 128px); }
   .card--stat .knock, .card--stat .stat__num { margin-top: 20px; }

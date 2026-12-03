@@ -1,5 +1,5 @@
 /*
-  scenes/lib.js - the helpers every big scene shares (taste-skill, references/scenes.md). One ES module, no
+  scenes/lib.js - the helpers every big scene shares (page-craft, references/scenes.md). One ES module, no
   dependencies, no GSAP: a scene is a function of the scroll position, drawn with transforms, opacity
   and clip-paths only. The page always scrolls natively: nothing captures the wheel, the scrollbar
   tells the truth, keyboard and trackpad work as everywhere else.

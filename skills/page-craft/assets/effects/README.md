@@ -4,10 +4,10 @@
 colours from the page palette. Nothing here loads a video or another library; only the photo grade
 takes an image, the section's own photograph.
 
-- `gallery.html` shows every effect live, with a palette switcher, a random pick and the UI kit's
+- `preview.html` shows every effect live, with a palette switcher, a random pick and the UI kit's
   feature cards. `lab.html` has a slider for every param and card, wide and hero layouts.
 - Both pages need http, not `file://`. Run `node scripts/effects.mjs serve --port 5230` and open
-  `/assets/effects/gallery.html`.
+  `/assets/effects/preview.html`.
 
 ## Mount
 
@@ -62,8 +62,8 @@ its slot when the content calls for it. It is still refused on a palette kind or
 for, when the same id is named twice, and next to an effect it avoids (named or passed in `--exclude`):
 
 ```bash
-node scripts/effects.mjs pick --palette dark --slots hero,card,band --seed 4821 --history .taste-skill/effects-history.json
-node scripts/effects.mjs pick --palette dark --slots hero:dotted-globe,card,band --seed 4821 --history .taste-skill/effects-history.json
+node scripts/effects.mjs pick --palette dark --slots hero,card,band --seed 4821 --history .page-craft/effects-history.json
+node scripts/effects.mjs pick --palette dark --slots hero:dotted-globe,card,band --seed 4821 --history .page-craft/effects-history.json
 ```
 
 In the browser, the same code:
@@ -122,12 +122,10 @@ index. `ridgeline` reads as a record cover when dealt on its own, so it is named
 
 ```bash
 node scripts/effects.mjs index      # rebuild index.json from every <id>/meta.json and effect.js
-node scripts/effects.mjs gallery    # write gallery.html and lab.html from scripts/*.template.html
-node scripts/effects.mjs publish    # the gallery as one folder: publish/index.html, effects/, ui/, files.json
+node scripts/effects.mjs preview    # write preview.html and lab.html from scripts/*.template.html
 ```
 
-Edit the templates in `scripts/`, not `gallery.html` or `lab.html`. `publish` rebuilds both pages,
-then copies only the files the gallery loads. `files.json` lists them, all at relative paths.
+Edit the templates in `scripts/`, not `preview.html` or `lab.html`.
 
 ## Adding an effect
 
@@ -150,4 +148,4 @@ Every colour comes from the palette, mixed in OKLab (`fx.color`). Never use a fi
 default to violet or lavender. Text on an effect must read at 4.5:1. Keep shader code small enough to
 compile fast: the D3D compiler behind Chrome on Windows inlines every function call. A helper called
 16 times took 40 s to compile. Loops counted by a uniform avoid that (see `halftone-screen`). Run
-`index`, then check the effect in the gallery in light, dark and colour.
+`index`, then check the effect in the preview in light, dark and colour.

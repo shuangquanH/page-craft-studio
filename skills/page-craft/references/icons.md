@@ -68,7 +68,7 @@ recoloured, but a block of violet breaks the palette. By the share of coloured f
   `[violet]`. A tool the product really works with keeps its own colours: `fetch` or `scan` it with `--colour` (without it the mark
   prints in the text colour, and a grey stand-in of a known logo is a fault). The violet ban covers the page's
   palette, never a third-party logo; `--mono` only for a row of customer logos.
-- Under half (Figma 20%, Google Drive 14%): printed as drawn; the real logo is what makes the page look official. `--mono` prints it in one colour.
+- Under half (a professional design site 20%, Google Drive 14%): printed as drawn; the real logo is what makes the page look official. `--mono` prints it in one colour.
 
 ## How they sit
 
@@ -79,7 +79,7 @@ tiles; `.ic-grid--mosaic` with `.ic-cell` an integration grid; `.ic-file` and `.
 shows the mosaic, the file cards, all 458 tools by kind, a dark page and the glyphs (every icon sits in `assets/icons/demo/`).
 
 Shapes: `fetch` crops a mark to its measured drawing (2% margin) and gives it a shape class from the cropped proportions:
-`ic-wide` (over 1.8:1), `ic-land` (over 1.25:1), `ic-tall` (under 0.8:1: Google Docs, Figma). A tile sizes a landscape mark to 70% of its
+`ic-wide` (over 1.8:1), `ic-land` (over 1.25:1), `ic-tall` (under 0.8:1: Google Docs, a professional design site). A tile sizes a landscape mark to 70% of its
 width and a portrait one to 68% of its height. The `file` set is not cropped on purpose.
 
 File cards, integration grids and "reads from" lists use real icons at 20 to 40px, never a grey box. A logo keeps its own

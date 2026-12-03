@@ -1,5 +1,5 @@
 /*
-  taste-skill components - shared helpers. Every component imports this file and fx.js from
+  page-craft components - shared helpers. Every component imports this file and fx.js from
   ../effects/. A component folder holds component.html (the markup), component.css, component.js
   (export default init(root) -> { destroy }) and meta.json.
 

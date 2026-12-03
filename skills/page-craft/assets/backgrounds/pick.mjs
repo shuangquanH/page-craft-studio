@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /*
-  taste-skill backgrounds pick.mjs - deals a page's grounds at random, in a calm rhythm.
+  page-craft backgrounds pick.mjs - deals a page's grounds at random, in a calm rhythm.
 
     node <skill>/assets/backgrounds/pick.mjs --type software --sections hero-split,logo-row,features-2x2,bento,quote-stat,pricing-three,faq,closing-band
-                                             [--roles hero,body,body,proof,close] [--effect] [--seed S] [--mode light|dark] [--history .taste-skill/bg-history.json] [--json]
+                                             [--roles hero,body,body,proof,close] [--effect] [--seed S] [--mode light|dark] [--history .page-craft/bg-history.json] [--json]
 
   Grounds are dealt to software, tech and gaming pages only (VI-41, VI-42). --type product, service or place
   (site-kind other) is answered with plain for every section and no page ground: those pages are flat colour and

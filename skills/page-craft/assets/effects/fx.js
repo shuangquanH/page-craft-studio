@@ -1,5 +1,5 @@
 /*
-  fx.js - the taste-skill effects runtime. One ES module, no dependencies.
+  fx.js - the page-craft effects runtime. One ES module, no dependencies.
 
   An effect is a folder next to this file: <id>/effect.js + <id>/meta.json.
   effect.js:  export default { id, name, family, params, mount(el, { palette, params, seed }) }
@@ -541,7 +541,7 @@ function HAS_WEBGL() {
 // The page's one count of live WebGL contexts, window.__tpGl, at most window.__tpGlMax (default 4: the house rule, a laptop's
 // integrated GPU). scenes/lib.js glBudget, fx.js (every effect, and fx.glBudget for the ones that make their own),
 // print3d.js's pool and liquid-hover all count in it, so a scene, an object, a ground and a moment never add up to
-// more than the cap. A gallery or lab that shows many at once sets window.__tpGlMax before the scripts load.
+// more than the cap. A preview or lab that shows many at once sets window.__tpGlMax before the scripts load.
 const tpHeld = () => (typeof window !== 'undefined' && window.__tpGl) || 0;
 const tpMax = () => (typeof window !== 'undefined' && window.__tpGlMax) || 4;
 const tpAdd = n => { if (typeof window !== 'undefined') window.__tpGl = Math.max(0, tpHeld() + n); };

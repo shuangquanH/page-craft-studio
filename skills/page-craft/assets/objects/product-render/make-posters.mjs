@@ -95,7 +95,7 @@ function findChrome() {
   return f;
 }
 // default Chrome profile folder: --profile, else $TASTE_SKILL_TMP/chrome/<tool>-<pid>, else a fresh folder under the system temp dir
-const defaultProfile = () => process.env.TASTE_SKILL_TMP ? path.join(process.env.TASTE_SKILL_TMP, 'chrome', 'posters-' + process.pid) : path.join(os.tmpdir(), 'taste-skill-posters-' + process.pid);
+const defaultProfile = () => process.env.TASTE_SKILL_TMP ? path.join(process.env.TASTE_SKILL_TMP, 'chrome', 'posters-' + process.pid) : path.join(os.tmpdir(), 'page-craft-posters-' + process.pid);
 const profile = path.resolve(opt('profile', defaultProfile()));
 fs.mkdirSync(profile, { recursive: true });
 const portFile = path.join(profile, 'DevToolsActivePort');

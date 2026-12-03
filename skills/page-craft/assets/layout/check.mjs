@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
-  taste-skill layout check - runs assets/layout/layout-check.js on a page in one headless Chrome (WebGL on
+  page-craft layout check - runs assets/layout/layout-check.js on a page in one headless Chrome (WebGL on
   the CPU), at each width, and prints every finding. Closes Chrome by its own PID.
 
     node <skill>/assets/layout/check.mjs --url <url or file> --profile <own chrome dir>
@@ -15,9 +15,9 @@
   (Wochenendöffnungszeiten), which must break inside the column. --no-stress skips it.
   A file (or its folder, for index.html) is served from its folder over http on 127.0.0.1 (5770-5779),
   or from --root, a built site's folder, so its root-relative links (/style.css) resolve.
-  --profile: the Chrome profile, a folder of its own in the OS temp folder or the project's .taste-skill folder, never
+  --profile: the Chrome profile, a folder of its own in the OS temp folder or the project's .page-craft folder, never
   outside the project; a relative one that leads out of the current folder (../prof) is replaced, with a warning, by
-  .taste-skill/chrome-layout-check.
+  .page-craft/chrome-layout-check.
   Exit code 1 when there is a finding.
 */
 import fs from 'node:fs';
@@ -31,20 +31,20 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i < 0 ? d : (args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : true); };
 // default Chrome profile folder: --profile, else $TASTE_SKILL_TMP/chrome/<tool>-<pid>, else a fresh folder under the system temp dir
-const defaultProfile = () => process.env.TASTE_SKILL_TMP ? path.join(process.env.TASTE_SKILL_TMP, 'chrome', 'layout-check-' + process.pid) : path.join(os.tmpdir(), 'taste-skill-layout-check-' + process.pid);
+const defaultProfile = () => process.env.TASTE_SKILL_TMP ? path.join(process.env.TASTE_SKILL_TMP, 'chrome', 'layout-check-' + process.pid) : path.join(os.tmpdir(), 'page-craft-layout-check-' + process.pid);
 const target = opt('url'), profileArg = (p => (p && p !== true ? p : defaultProfile()))(opt('profile')), shots = opt('shots'), rootArg = opt('root');
 // a profile stays in the OS temp folder or the project: a relative --profile that leads out of this folder (or the folder
-// itself) goes to .taste-skill/chrome-<name>
+// itself) goes to .page-craft/chrome-<name>
 const inProject = (p, name) => {
   const abs = path.resolve(p), rel = path.relative(process.cwd(), abs);
   const out = !path.isAbsolute(p) && (rel === '..' || rel.startsWith('..' + path.sep) || path.isAbsolute(rel));
   if (rel !== '' && !out) return abs;
-  const to = path.join(process.cwd(), '.taste-skill', 'chrome-' + name);
-  console.error(`${name}: --profile ${p} ${out ? 'leads outside the project folder' : 'is the project folder itself'}; using ${to} (a profile goes in the OS temp folder or the project's .taste-skill folder)`);
+  const to = path.join(process.cwd(), '.page-craft', 'chrome-' + name);
+  console.error(`${name}: --profile ${p} ${out ? 'leads outside the project folder' : 'is the project folder itself'}; using ${to} (a profile goes in the OS temp folder or the project's .page-craft folder)`);
   return to;
 };
 const sizes = String(opt('sizes', '1440x900,1024x768,820x1180,768x1024,390x844')).split(',').map(s => s.split('x').map(Number));
-if (!target || target === true || rootArg === true) { console.error('usage: check.mjs --url <url or file> [--profile <dir in the OS temp folder or .taste-skill>] [--sizes 1440x900,1024x768,820x1180,768x1024,390x844] [--shots dir] [--root dir] [--json]'); process.exit(2); }
+if (!target || target === true || rootArg === true) { console.error('usage: check.mjs --url <url or file> [--profile <dir in the OS temp folder or .page-craft>] [--sizes 1440x900,1024x768,820x1180,768x1024,390x844] [--shots dir] [--root dir] [--json]'); process.exit(2); }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const chrome = [process.env.CHROME_PATH, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].find(p => p && fs.existsSync(p));

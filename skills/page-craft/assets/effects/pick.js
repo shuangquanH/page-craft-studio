@@ -1,6 +1,6 @@
 /*
   pick.js - deals effects at random for one page. One ES module, no dependencies; the same code runs
-  in `node scripts/effects.mjs pick` and in the browser (gallery.html).
+  in `node scripts/effects.mjs pick` and in the browser (preview.html).
 
     import { pick } from './assets/effects/pick.js';
     const index = await fetch('./assets/effects/index.json').then(r => r.json());

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
-  taste-skill layout deal - deals the hero (heroes.json) for a page at random, weighted by the business
+  page-craft layout deal - deals the hero (heroes.json) for a page at random, weighted by the business
   type, away from the last pages' deals (references/layout-v4.md). It deals the hero only: the type
   pairing comes from start.mjs (VI-02), and its :root lines stay as start.mjs prints them. A place's
   hero is never dealt: --type place always prints hero-place (local-business Recipe 3; ST-53, ST-55).
@@ -26,7 +26,7 @@
                                                setting, photos.mjs search) always prints photo: the game's name
                                                set large on the photograph's calm side
          [--hero <id>]                         print that one instead of dealing it
-         [--history .taste-skill/layout-history.json] [--json] [--stats 1000]
+         [--history .page-craft/layout-history.json] [--json] [--stats 1000]
 
   Prints the hero: its demo page, its numbers, and the moment, ground and effect ids that fit the type
   (tech-only ids and effects for software only). word and editorial need a face with a wght or wdth

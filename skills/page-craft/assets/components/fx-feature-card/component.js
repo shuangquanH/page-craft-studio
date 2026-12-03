@@ -46,7 +46,7 @@ function read(page) {
     page colour (never its complementary accent).
   - meadow: daylight as a photograph shows it, whatever the page: a clear blue sky that pales toward the
     horizon, a blue far ridge and a sunlit field of grass in front. On a blue colour page the sky is the
-    page colour itself. The natural picture among the panels, as on x.ai's cards.
+    page colour itself. The natural picture among the panels, as on a modern product site's cards.
 */
 const SCENES = {
   day(page, k) {

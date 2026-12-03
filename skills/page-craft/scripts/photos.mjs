@@ -1,17 +1,17 @@
 #!/usr/bin/env node
 /*
-  taste-skill photos.mjs - vetted photographs for place pages (assets/photos/photos.json).
+  page-craft photos.mjs - vetted photographs for place pages (assets/photos/photos.json).
 
     node <skill>/scripts/photos.mjs list                          the trades, with how many photographs each holds
     node <skill>/scripts/photos.mjs list --trade hotel            every photograph a trade may be dealt
     node <skill>/scripts/photos.mjs list --places                 the place names the library knows, for --place
-    node <skill>/scripts/photos.mjs pick --trade cafe --sections hero,bar,roastery,coffee,visit --seed s1 --history .taste-skill/history.json
+    node <skill>/scripts/photos.mjs pick --trade cafe --sections hero,bar,roastery,coffee,visit --seed s1 --history .page-craft/history.json
                                     [--count 6] [--tone light|dark] [--place "Lofoten, Norway"] [--setting coast,mountain]
                                     [--pictures 12] [--brief BRIEF.md] [--draft-lead | --no-client-photos] [--own-land] [--shop] [--mono] [--commons-only] [--json]
     node <skill>/scripts/photos.mjs pick --product-without-photos   a physical product with no photographs: no library frame; prints the search for stand-ins
     node <skill>/scripts/photos.mjs search "yoga studio interior" [--trade wellness] [--count 12] [--min 1600] [--orientation landscape|portrait] [--out .]
     node <skill>/scripts/photos.mjs search --trade hotel          a live search of Wikimedia Commons (CC0, CC BY, CC BY-SA, public domain JPEGs), by
-                                                                  the trade's own search words when no words are given; writes .taste-skill/found.json
+                                                                  the trade's own search words when no words are given; writes .page-craft/found.json
     node <skill>/scripts/photos.mjs fetch 326,m61713103,f12345 --out <site folder> [--hero 326] [--big id] [--lqip] [--dir assets/img]
     node <skill>/scripts/photos.mjs credits --out <site folder> [--adapted c141] [--write] [--text]    the ONE footer line and the credits list for the photographs the pages use
 
@@ -43,7 +43,7 @@
   never a drawing, never another kind's object (PH-04, PH-07). --shop (or "bike shop") is for a shop or workshop that
   sells or fixes every make: it gets parts and loads only.
   search asks Wikimedia Commons for JPEGs under CC0, CC BY, CC BY-SA or in the public domain, at least --min pixels wide
-  (1600), and keeps them in .taste-skill/found.json under --out, so fetch and credits treat them as library frames. With
+  (1600), and keeps them in .page-craft/found.json under --out, so fetch and credits treat them as library frames. With
   no words it runs the trade's own search words (TERMS below: yoga and studio interiors, bike workshop benches and whole
   bikes, hotel buildings and rooms, weddings, a game's setting...). Every result is a candidate: look at it full size.
   Recent photographs: with TASTE_SKILL_RECENT=<file> set, pick and fetch keep the frames of every build in that one
@@ -84,7 +84,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const slash = (p) => path.resolve(p).replace(/\\/g, '/');
 const cmdPath = (p) => (/\s/.test(slash(p)) ? '"' + slash(p) + '"' : slash(p));
 const LIB_FILE = path.join(HERE, '..', 'assets', 'photos', 'photos.json');
-const UA = 'taste-skill-photos/1.0 (+https://github.com/Leonxlnx/taste-skill)';
+const UA = 'page-craft-photos/1.0 (+https://github.com/Leonxlnx/page-craft)';
 const lib = JSON.parse(fs.readFileSync(LIB_FILE, 'utf8'));
 const byId = new Map(lib.photos.map((p) => [p.id, p]));
 
@@ -161,7 +161,7 @@ const termsFor = (word) => { const hit = TERMS.find(([re]) => re.test(String(wor
 
 // a brief's word for its trade
 // no trade: a business whose subject the library cannot show without passing another's work as its own
-const NONE = /ceramic|potter|restaurant|bistro|brasserie|trattoria|pizzeria|sushi|patisserie|jewel|(?:gold|silver|lock|word|copper|tin|white|gun)smith|tattoo|salon|barber|hairdress|nail|tailor|gallery|museum|gym\b|fitness|dentist|\bvet\b/i;
+const NONE = /ceramic|potter|restaurant|bistro|brasserie|trattoria|pizzeria|sushi|patisserie|jewel|(?:gold|silver|lock|word|copper|tin|white|gun)smith|tattoo|salon|barber|hairdress|nail|tailor|preview|museum|gym\b|fitness|dentist|\bvet\b/i;
 // a thing that is made and sold: its own photographs or its object, never stock (a shop, rental or repair of every make is a place)
 const OBJECT = /maker|manufactur|device|hardware|gadget|furniture|appliance|scooter|e-?bike|skateboard|sneaker|shoe|boots?\b|backpack|\bbags?\b|luggage|chair|sofa|\btables?\b|lamp|lighting|headphone|speaker|watch|eyewear|glasses|bottle|apparel|clothing|garment|cosmetic|skincare|candle|\btoys?\b|instrument|guitar|camera|drone|kettle|knife|knives|cookware|tableware|\bmugs?\b|helmet|snowboard|surfboard|\bkit\b/i;
 const PLACE_WORD = /shop|store|rental|hire|repair|boutique/i;
@@ -639,9 +639,9 @@ function pick() {
 // ------------------------------------------------------------------ search
 // a live search of Wikimedia Commons for what the library lacks (a yoga studio, a bike workshop's bench, a hotel's
 // building and rooms, a wedding, a product of the client's kind). Results are candidates, kept in
-// <out>/.taste-skill/found.json so fetch and credits treat them as library frames; every one is looked at full size and
+// <out>/.page-craft/found.json so fetch and credits treat them as library frames; every one is looked at full size and
 // listed in the report as a stand-in for the client's own photograph.
-const foundFile = (out) => path.join(out, '.taste-skill', 'found.json');
+const foundFile = (out) => path.join(out, '.page-craft', 'found.json');
 function readFound(...outs) {
   const m = new Map();
   for (const o of outs) { try { for (const p of JSON.parse(fs.readFileSync(foundFile(o), 'utf8')).photos || []) m.set(p.id, p); } catch { /* none */ } }
@@ -863,11 +863,11 @@ async function fetchCmd() {
   let cred = { note: 'Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.', photos: [] };
   try { cred = JSON.parse(fs.readFileSync(credFile, 'utf8')); } catch { /* new */ }
   const failed = [], tags = [], saved = [];
-  // a live search's results (photos.mjs search, .taste-skill/found.json in the site folder or here) fetch like library frames
+  // a live search's results (photos.mjs search, .page-craft/found.json in the site folder or here) fetch like library frames
   const found = readFound(out, '.');
   for (const id of ids) {
     const p = byId.get(id) || found.get(id);
-    if (!p) { failed.push(id + (/^f\d+$/.test(id) ? ': not in .taste-skill/found.json (run photos.mjs search with the same --out first)' : ': not in the library')); continue; }
+    if (!p) { failed.push(id + (/^f\d+$/.test(id) ? ': not in .page-craft/found.json (run photos.mjs search with the same --out first)' : ': not in the library')); continue; }
     if (p.weak) { failed.push(id + ': never dealt' + (p.why ? ' (' + p.why + ')' : '')); continue; }
     const isHero = hero.has(id);
     let files = [], names = [], srcName, srcW;

@@ -1,4 +1,4 @@
-// fx-photo: the section's own photograph in its natural colour, as figma.com and x.ai show theirs: the
+// fx-photo: the section's own photograph in its natural colour, as well-known professional product sites show theirs: the
 // copy sits on a soft dark scrim in its corner (white type, 4.5:1 over any picture), and pointed at, the
 // picture eases in a little. No filter, no WebGL, nothing at rest.
 // data-cx-grade="duotone" (an editorial page that prints every picture in its tones): duotone-grade reads
